@@ -156,14 +156,56 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 @keyframes gradientMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 @keyframes numberPulse{0%,100%{text-shadow:0 0 12px currentColor}50%{text-shadow:0 0 26px currentColor}}
 
+
+/* MINI-WEBSITE PORTAL LAYOUT */
+.portal-nav{position:sticky;top:0;z-index:80;display:flex;gap:9px;overflow-x:auto;padding:12px max(18px,calc((100% - 1080px)/2));background:#10111beF;border-bottom:1px solid #ffffff18;backdrop-filter:blur(16px);scrollbar-width:thin}
+.portal-nav a{flex:0 0 auto;text-decoration:none;padding:10px 14px;border:1px solid #ffffff20;border-radius:999px;color:#e9e9f4;font-size:12px;font-weight:850;letter-spacing:.2px;transition:.25s}
+.portal-nav a:hover{transform:translateY(-2px);background:#ffffff18;border-color:#ffffff55}
+.portal{position:relative;margin:26px auto;max-width:1180px;border:1px solid var(--portal-border);border-radius:26px;overflow:hidden;background:var(--portal-bg);box-shadow:0 22px 70px #0005;scroll-margin-top:82px}
+.portal-cover{min-height:160px;display:flex;align-items:center;gap:20px;padding:28px clamp(20px,5vw,52px);background:var(--portal-cover);border-bottom:1px solid var(--portal-border);position:relative;overflow:hidden}
+.portal-cover:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff18;border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;pointer-events:none}
+.portal-icon{width:68px;height:68px;display:grid;place-items:center;flex:0 0 auto;border-radius:20px;background:#ffffff16;border:1px solid #ffffff35;font-size:34px;box-shadow:0 12px 30px #0003}
+.portal-kicker{font-size:10px;letter-spacing:2px;font-weight:950;color:var(--portal-accent)}
+.portal-cover h2{font-size:clamp(27px,5vw,43px);letter-spacing:-1.8px;margin:6px 0;color:#fff}
+.portal-cover p{margin:0;color:#d0d0df;font-size:13px;line-height:1.5}
+.portal-count{margin-left:auto;align-self:flex-start;font-size:10px;letter-spacing:2px;font-weight:900;color:#ffffffa8;white-space:nowrap}
+.portal-content{padding:10px clamp(8px,2vw,22px) 22px}
+.portal-content .wrap{max-width:100%;padding:46px clamp(12px,2.4vw,28px);margin:0}
+.portal-content .wrap+.wrap{border-top:1px solid #ffffff12}
+.portal-content .wrap:nth-child(odd){background:#ffffff04}
+.portal-content .wrap:nth-child(even){background:#0000000b}
+.portal-content .card{backdrop-filter:blur(5px)}
+.portal.birthday{--portal-bg:#1a1530;--portal-cover:linear-gradient(120deg,#52245b,#24234f 55%,#17445a);--portal-border:#c084fc55;--portal-accent:#f0abfc}
+.portal.profile{--portal-bg:#142b35;--portal-cover:linear-gradient(120deg,#14556a,#174b52 55%,#243c68);--portal-border:#5ee5ff55;--portal-accent:#8eeaff}
+.portal.roast{--portal-bg:#301b20;--portal-cover:linear-gradient(120deg,#812c36,#533052 55%,#43254f);--portal-border:#ff8c9b55;--portal-accent:#ffb4c0}
+.portal.friend{--portal-bg:#173127;--portal-cover:linear-gradient(120deg,#17634d,#205b63 55%,#25476a);--portal-border:#6ce8b655;--portal-accent:#9df5ca}
+.portal.game{--portal-bg:#172440;--portal-cover:linear-gradient(120deg,#234a91,#42317b 55%,#173e5a);--portal-border:#83aaff66;--portal-accent:#b5ceff}
+.portal.memory{--portal-bg:#2d2519;--portal-cover:linear-gradient(120deg,#80502a,#61422f 55%,#44315d);--portal-border:#ffc17b66;--portal-accent:#ffdb9c}
+.portal .eyebrow{color:var(--portal-accent)}
+.portal .heading .yellow{color:var(--portal-accent);text-shadow:0 0 20px color-mix(in srgb,var(--portal-accent),transparent 70%)}
+.portal .card{border-color:color-mix(in srgb,var(--portal-accent),transparent 75%)}
+.portal .card .num,.portal .event b{color:var(--portal-accent)}
+.portal .timeline:before{background:linear-gradient(180deg,transparent,var(--portal-accent),transparent)}
+.portal .event:before{background:var(--portal-accent);box-shadow:0 0 15px var(--portal-accent)}
+.portal .btn{background:var(--portal-accent);color:#17121d;box-shadow:0 8px 28px color-mix(in srgb,var(--portal-accent),transparent 82%)}
+.portal .yellow{color:var(--portal-accent)}
+.portal .surprise{border-color:var(--portal-border);background:linear-gradient(135deg,color-mix(in srgb,var(--portal-accent),#111 82%),#171719)}
+.portal-nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:700px){.portal{margin:14px 10px;border-radius:19px}.portal-cover{min-height:135px;padding:20px 17px;gap:13px}.portal-icon{width:52px;height:52px;border-radius:15px;font-size:27px}.portal-count{font-size:8px}.portal-content{padding:5px 5px 12px}.portal-content .wrap{padding:35px 13px}.portal-nav{padding:10px 12px}}
+
 </style>
 </head>
 <body><div class="noise"></div>
 <header><div class="logo">JUNU.EXE</div><div>OFFICIAL BIRTHDAY INVESTIGATION</div></header>
+<nav class="portal-nav" aria-label="Website sections">
+ <a href="#birthday-zone">🎂 Birthday HQ</a><a href="#profile-zone">🪪 Profile</a><a href="#roast-zone">🔥 Roast Lab</a><a href="#friend-zone">🤝 Friendship</a><a href="#game-zone">🎮 Arcade</a><a href="#memory-zone">📚 Archive</a>
+</nav>
 <main>
 <section class="hero"><div><div class="tag">⚠ PUBLIC NOTICE • BIRTHDAY ALERT</div><h1>THE <span>JUNU</span> INCIDENT.</h1><p>আজকের দিনে পৃথিবীতে এক বিশেষ ঘটনা ঘটেছিল। তারপর থেকে বন্ধুমহলে শান্তি বলে কিছু নেই।</p><button class="btn" onclick="document.querySelector('#case').scrollIntoView()">OPEN THE CASE ↓</button><div class="scroll">SCROLL TO WITNESS THE NONSENSE</div></div></section>
 
-<section class="wrap" id="birthday-dashboard">
+<div class="portal birthday" id="birthday-zone">
+ <div class="portal-cover"><div class="portal-icon">🎂</div><div><div class="portal-kicker">JUNU.EXE / BIRTHDAY HQ</div><h2>Birthday HQ</h2><p>জন্মদিন, বয়সের হিসাব, wishes ও surprise</p></div><span class="portal-count">ZONE 01</span></div>
+ <div class="portal-content"><section class="wrap" id="birthday-dashboard">
  <div class="eyebrow">BIRTHDAY CONTROL ROOM / LIVE DATA</div>
  <h2 class="heading">Junu's <span class="yellow">birthday dashboard.</span></h2>
  <div class="card" style="text-align:center;border-color:#806a20">
@@ -203,9 +245,12 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 <section class="wrap">
  <div class="eyebrow">BIRTHDAY WISH GENERATOR</div><h2 class="heading">Generate a <span class="yellow">wish.</span></h2>
  <div class="surprise"><div style="font-size:48px">🎁</div><p id="wishText" style="font-size:18px;line-height:1.7">একটা birthday wish তৈরি করো—Junu edition!</p><button class="btn" onclick="generateWish()">GENERATE WISH ✨</button></div>
-</section>
+</section></div>
+ </div>
 
-<section class="wrap" id="case"><div class="eyebrow">CASE FILE Nº 001</div><h2 class="heading">Meet the <span class="yellow">Legend.</span></h2><div class="grid">
+<div class="portal profile" id="profile-zone">
+ <div class="portal-cover"><div class="portal-icon">🪪</div><div><div class="portal-kicker">JUNU.EXE / JUNU PROFILE</div><h2>Junu Profile</h2><p>Junu-এর পরিচয়, level-up history ও character file</p></div><span class="portal-count">ZONE 02</span></div>
+ <div class="portal-content"><section class="wrap" id="case"><div class="eyebrow">CASE FILE Nº 001</div><h2 class="heading">Meet the <span class="yellow">Legend.</span></h2><div class="grid">
 <div class="card"><div class="num">01 / IDENTITY</div><h3>J U N U 🤡</h3><p>ভোলা সরকারি কলেজের Mathematics Department-এর এক রহস্যময় সদস্য। পরিচয়: Over-smartness-এর চলমান উদাহরণ।</p></div>
 <div class="card"><div class="num">02 / BRAIN STATUS</div><h3>Loading…</h3><p>কথা শুরু করার আগে confidence ১০০%। কথার শেষে যুক্তি খুঁজতে গেলে system not responding.</p></div>
 <div class="card"><div class="num">03 / SPECIAL SKILL</div><h3>Self Confidence Pro Max</h3><p>কোনো বিষয়ে নিশ্চিত না হলেও এমনভাবে বলবে, মনে হবে Wikipedia ওর কাছ থেকে তথ্য নেয়।</p></div>
@@ -225,8 +270,11 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 <div class="card"><div class="num">MODULE 03</div><h3>Expert Opinion</h3><p>কোনো বিষয়ে expert না হলেও মতামত দিতে পিছপা নয়। আত্মবিশ্বাস দেখে মনে হয় পুরো department ওর consultancy-তে চলে।</p></div>
 <div class="card"><div class="num">MODULE 04</div><h3>Drama Processing</h3><p>ছোট ঘটনা → বড় analysis → আরও বড় explanation। জুনুর কাছে simple বিষয়ও full-length feature film.</p></div>
 <div class="card"><div class="num">MODULE 05</div><h3>Trend Radar</h3><p>নতুন trend কোথায় এসেছে, কীভাবে follow করতে হবে—radar সবসময় active. নিজের trend আবিষ্কারের update pending.</p></div>
-<div class="card"><div class="num">MODULE 06</div><h3>Friendship Firewall</h3><p>বন্ধুরা roast করলে system কিছুক্ষণ hang করে, পরের দিন আবার একই confidence নিয়ে হাজির।</p></div></div></section>
-<section class="wrap"><div class="eyebrow">COURTROOM / CASE Nº 404</div><h2 class="heading">The People vs <span class="yellow">Junu.</span></h2><div class="card"><p class="review">অভিযোগ: অতিরিক্ত over-smart আচরণ, অকারণে confidence প্রদর্শন, এবং বন্ধুমহলে নিয়মিত <span>নতুন নতুন কনটেন্ট সরবরাহ।</span></p><div class="grid" style="margin-top:22px"><div><div class="num">PROSECUTION</div><p>বন্ধুরা: “ভাই, একটু normal হ।”</p></div><div><div class="num">DEFENCE</div><p>Junu: “আমি তো normal-ই আছি!”</p></div><div><div class="num">JUDGE'S VERDICT</div><p>দোষী সাব্যস্ত। শাস্তি: জন্মদিনে এই ওয়েবসাইট ৩ বার পড়তে হবে।</p></div></div></div></section>
+<div class="card"><div class="num">MODULE 06</div><h3>Friendship Firewall</h3><p>বন্ধুরা roast করলে system কিছুক্ষণ hang করে, পরের দিন আবার একই confidence নিয়ে হাজির।</p></div></div></section></div>
+ </div>
+<div class="portal roast" id="roast-zone">
+ <div class="portal-cover"><div class="portal-icon">🔥</div><div><div class="portal-kicker">JUNU.EXE / ROAST LAB</div><h2>Roast Lab</h2><p>বন্ধুত্বপূর্ণ roast, funny facts, FAQ ও awards</p></div><span class="portal-count">ZONE 03</span></div>
+ <div class="portal-content"><section class="wrap"><div class="eyebrow">COURTROOM / CASE Nº 404</div><h2 class="heading">The People vs <span class="yellow">Junu.</span></h2><div class="card"><p class="review">অভিযোগ: অতিরিক্ত over-smart আচরণ, অকারণে confidence প্রদর্শন, এবং বন্ধুমহলে নিয়মিত <span>নতুন নতুন কনটেন্ট সরবরাহ।</span></p><div class="grid" style="margin-top:22px"><div><div class="num">PROSECUTION</div><p>বন্ধুরা: “ভাই, একটু normal হ।”</p></div><div><div class="num">DEFENCE</div><p>Junu: “আমি তো normal-ই আছি!”</p></div><div><div class="num">JUDGE'S VERDICT</div><p>দোষী সাব্যস্ত। শাস্তি: জন্মদিনে এই ওয়েবসাইট ৩ বার পড়তে হবে।</p></div></div></div></section>
 <section class="wrap"><div class="eyebrow">UNOFFICIAL ACHIEVEMENT BOARD</div><h2 class="heading">Trophies he <span class="yellow">never asked for.</span></h2><div class="grid">
 <div class="card"><div class="num">🏆 AWARD 01</div><h3>Most Confident Human</h3><p>উত্তর জানা থাকুক বা না থাকুক—উপস্থাপনায় কোনো কমতি নেই।</p></div>
 <div class="card"><div class="num">🏆 AWARD 02</div><h3>Department Ambassador</h3><p>Mathematics-এর ছাত্র হিসেবে জীবনের সব সমস্যার সমাধান সূত্র দিয়ে করতে চায়। সূত্র না মিললে confidence দিয়ে চালায়।</p></div>
@@ -268,23 +316,33 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 <div class="card"><div class="num">EVIDENCE 010</div><h3>Plan-এর CEO</h3><p>প্ল্যান বানাতে World Champion, বাস্তবায়নের সময় meeting postponed. কাজের চেয়ে planning-এর presentation বেশি সুন্দর।</p></div>
 <div class="card"><div class="num">EVIDENCE 011</div><h3>Argument Unlimited</h3><p>তর্কে হারলেও শেষ কথা বলার চেষ্টা করবে। কারণ ওর কাছে discussion শেষ হয় না, শুধু opponent-এর battery শেষ হয়।</p></div>
 <div class="card"><div class="num">EVIDENCE 012</div><h3>Rare Species</h3><p>একদিকে Mathematics student, অন্যদিকে নিজের common sense-এর হিসাব এখনো অমীমাংসিত। এই research চলমান।</p></div>
-</div></section>
-<section class="wrap" id="contact"><div class="eyebrow">DIRECT CONTACT / FIND THE SUSPECT</div><h2 class="heading">Reach <span class="yellow">Junu.</span></h2><p style="color:#aaa;line-height:1.7;max-width:650px">জুনুকে birthday wish দিতে, Free Fire-এ challenge করতে, অথবা এই roast-এর বিরুদ্ধে official complaint করতে নিচের links ব্যবহার করো। Complaint শুনবে কি না, সেটা অবশ্য আলাদা বিষয়।</p><div class="grid">
+</div></section></div>
+ </div>
+<div class="portal friend" id="friend-zone">
+ <div class="portal-cover"><div class="portal-icon">🤝</div><div><div class="portal-kicker">JUNU.EXE / FRIENDSHIP DESK</div><h2>Friendship Desk</h2><p>যোগাযোগ, breaking news ও friendship records</p></div><span class="portal-count">ZONE 04</span></div>
+ <div class="portal-content"><section class="wrap" id="contact"><div class="eyebrow">DIRECT CONTACT / FIND THE SUSPECT</div><h2 class="heading">Reach <span class="yellow">Junu.</span></h2><p style="color:#aaa;line-height:1.7;max-width:650px">জুনুকে birthday wish দিতে, Free Fire-এ challenge করতে, অথবা এই roast-এর বিরুদ্ধে official complaint করতে নিচের links ব্যবহার করো। Complaint শুনবে কি না, সেটা অবশ্য আলাদা বিষয়।</p><div class="grid">
 <a class="card" href="https://www.facebook.com/md.junayid.hossain.787923" target="_blank" rel="noopener" style="text-decoration:none"><div class="num">SOCIAL PROFILE</div><h3>📘 Facebook</h3><p>Junu-এর Facebook profile খুলুন →</p><span class="yellow">OPEN FACEBOOK ↗</span></a>
 <a class="card" href="https://wa.me/8801308178284" target="_blank" rel="noopener" style="text-decoration:none"><div class="num">DIRECT MESSAGE</div><h3>💬 WhatsApp</h3><p>Birthday wish / roast appeal / gaming challenge পাঠান →</p><span class="yellow">CHAT ON WHATSAPP ↗</span></a>
 <div class="card"><div class="num">HOTLINE</div><h3>📞 Contact Number</h3><p>+880 1308-178284</p><p style="margin-top:12px;color:#ffd43b">Use responsibly. Junu may be busy being over-smart.</p></div>
 </div></section>
 
-<section class="wrap"><div class="eyebrow">LIVE BROADCAST / BREAKING NEWS</div><h2 class="heading">Junu News <span class="yellow">Network.</span></h2><div class="card" style="border-color:#8b2020;background:linear-gradient(120deg,#241010,#171719)"><div class="num" style="color:#ff6868">🔴 BREAKING • JUST NOW</div><h3 style="font-size:clamp(23px,4vw,38px)">ভোলা থেকে জরুরি সংবাদ!</h3><p style="font-size:16px">এক যুবককে অতিরিক্ত confidence নিয়ে ঘুরতে দেখা গেছে। প্রত্যক্ষদর্শীদের দাবি, প্রশ্ন করার আগেই তিনি উত্তর দেওয়া শুরু করেছেন। তদন্ত চলছে। সন্দেহভাজনের নাম: JUNU.</p><p class="yellow" style="margin-top:16px">NEWS DESK: “আমরা তাকে থামানোর চেষ্টা করেছি, কিন্তু সে তখনও নিজের explanation দিচ্ছিল।”</p></div></section>
-<section class="wrap"><div class="eyebrow">INTERACTIVE EXPERIMENT / CLICK THE SUSPECT</div><h2 class="heading">Tap Junu to <span class="yellow">scan him.</span></h2><div class="card" style="text-align:center"><div style="font-size:70px;margin:5px">🕵️‍♂️</div><p style="color:#aaa">এটা শুধুই বন্ধুত্বপূর্ণ মজার fake scanner. কোনো real personality বা personal identity test না।</p><button class="btn" onclick="scanJunu()">SCAN JUNU 🔍</button><div id="scanResult" class="hidden"></div></div></section>
+<section class="wrap"><div class="eyebrow">LIVE BROADCAST / BREAKING NEWS</div><h2 class="heading">Junu News <span class="yellow">Network.</span></h2><div class="card" style="border-color:#8b2020;background:linear-gradient(120deg,#241010,#171719)"><div class="num" style="color:#ff6868">🔴 BREAKING • JUST NOW</div><h3 style="font-size:clamp(23px,4vw,38px)">ভোলা থেকে জরুরি সংবাদ!</h3><p style="font-size:16px">এক যুবককে অতিরিক্ত confidence নিয়ে ঘুরতে দেখা গেছে। প্রত্যক্ষদর্শীদের দাবি, প্রশ্ন করার আগেই তিনি উত্তর দেওয়া শুরু করেছেন। তদন্ত চলছে। সন্দেহভাজনের নাম: JUNU.</p><p class="yellow" style="margin-top:16px">NEWS DESK: “আমরা তাকে থামানোর চেষ্টা করেছি, কিন্তু সে তখনও নিজের explanation দিচ্ছিল।”</p></div></section></div>
+ </div>
+<div class="portal game" id="game-zone">
+ <div class="portal-cover"><div class="portal-icon">🎮</div><div><div class="portal-kicker">JUNU.EXE / GAMING ARCADE</div><h2>Gaming Arcade</h2><p>Scanner, mini games, quiz ও future prediction</p></div><span class="portal-count">ZONE 05</span></div>
+ <div class="portal-content"><section class="wrap"><div class="eyebrow">INTERACTIVE EXPERIMENT / CLICK THE SUSPECT</div><h2 class="heading">Tap Junu to <span class="yellow">scan him.</span></h2><div class="card" style="text-align:center"><div style="font-size:70px;margin:5px">🕵️‍♂️</div><p style="color:#aaa">এটা শুধুই বন্ধুত্বপূর্ণ মজার fake scanner. কোনো real personality বা personal identity test না।</p><button class="btn" onclick="scanJunu()">SCAN JUNU 🔍</button><div id="scanResult" class="hidden"></div></div></section>
 <section class="wrap"><div class="eyebrow">MINI GAME 01 / SPEED TEST</div><h2 class="heading">Catch the <span class="yellow">confidence.</span></h2><div class="card" style="text-align:center"><p>১০ সেকেন্ডে যতবার পারো button চাপো। দেখা যাক তোমার click speed Junu-এর confidence-এর কাছে পৌঁছায় কি না!</p><div id="clickCount" style="font-size:58px;font-weight:1000;color:#ffd43b;margin:18px">0</div><button class="btn" id="clickGame" onclick="tapGame()">TAP ME FAST ⚡</button><p id="gameStatus" style="margin-top:18px;color:#aaa">START চাপলেই ১০ সেকেন্ডের challenge শুরু হবে।</p><button class="btn" style="margin-top:10px;background:#333;color:#fff" onclick="resetTap()">RESET GAME</button></div></section>
 <section class="wrap"><div class="eyebrow">MINI GAME 02 / QUICK QUIZ</div><h2 class="heading">How well do you know <span class="yellow">Junu?</span></h2><div class="card"><h3 id="quizQuestion">জুনু Free Fire-এ হারলে প্রথম অজুহাত কী?</h3><div id="quizOptions" style="display:grid;gap:10px;margin-top:18px"><button class="btn" onclick="answerQuiz(0)">A. Lag ছিল</button><button class="btn" onclick="answerQuiz(1)">B. Opponent lucky</button><button class="btn" onclick="answerQuiz(2)">C. সবই হতে পারে</button></div><p id="quizResult" style="color:#ffd43b;margin-top:18px"></p><button class="btn" style="background:#333;color:#fff;margin-top:8px" onclick="nextQuiz()">NEXT QUESTION ↻</button></div></section>
 <section class="wrap"><div class="eyebrow">MINI GAME 03 / FUTURE PREDICTION</div><h2 class="heading">Junu's <span class="yellow">future.</span></h2><div class="surprise"><div style="font-size:50px">🔮</div><p style="color:#aaa">Crystal ball-এর কাছে Junu-এর future জানতে চাও। Prediction ১০০% বানানো, কিন্তু মজা ১০০% আসল।</p><button class="btn" onclick="predictJunu()">REVEAL HIS FUTURE</button><p id="futureText" class="hidden"></p></div></section>
-<section class="wrap"><div class="eyebrow">OFFICIAL-LOOKING / TOTALLY UNOFFICIAL</div><h2 class="heading">Certificate of <span class="yellow">Nonsense.</span></h2><div class="card" style="text-align:center;border:2px dashed #806a20"><div class="eyebrow">THE INTERNATIONAL FRIENDS COMMITTEE</div><h2 style="font-size:clamp(28px,6vw,48px);margin:20px 0;color:#ffd43b">CERTIFICATE OF OVER-SMARTNESS</h2><p>This certificate is proudly awarded to</p><h2 style="font-size:38px;margin:10px">J U N U</h2><p>For outstanding performance in confidence, unlimited explanations and legendary Free Fire excuses.</p><div class="yellow" style="font-size:28px;margin:20px">GRADE: JUNU PRO MAX</div><p style="font-size:12px">Not valid in any real institution. Made only for birthday fun.</p></div></section>
-<section class="wrap"><div class="surprise"><div class="eyebrow">FINAL REPORT / CLASSIFIED</div><h2 class="heading">Case remains <span class="yellow">unsolved.</span></h2><p class="review">Subject is still active. Confidence is stable. Logic is being monitored. Friends are advised to maintain a safe distance during unnecessary lectures.</p><p style="color:#999">এই রিপোর্ট বন্ধুত্বপূর্ণ উদ্দেশ্যে তৈরি। অভিযুক্তকে কেক খাওয়ানোর পর ক্ষমা চাওয়া যেতে পারে—প্রয়োজনে।</p></div></section>
+<section class="wrap"><div class="eyebrow">OFFICIAL-LOOKING / TOTALLY UNOFFICIAL</div><h2 class="heading">Certificate of <span class="yellow">Nonsense.</span></h2><div class="card" style="text-align:center;border:2px dashed #806a20"><div class="eyebrow">THE INTERNATIONAL FRIENDS COMMITTEE</div><h2 style="font-size:clamp(28px,6vw,48px);margin:20px 0;color:#ffd43b">CERTIFICATE OF OVER-SMARTNESS</h2><p>This certificate is proudly awarded to</p><h2 style="font-size:38px;margin:10px">J U N U</h2><p>For outstanding performance in confidence, unlimited explanations and legendary Free Fire excuses.</p><div class="yellow" style="font-size:28px;margin:20px">GRADE: JUNU PRO MAX</div><p style="font-size:12px">Not valid in any real institution. Made only for birthday fun.</p></div></section></div>
+ </div>
+<div class="portal memory" id="memory-zone">
+ <div class="portal-cover"><div class="portal-icon">📚</div><div><div class="portal-kicker">JUNU.EXE / MEMORY ARCHIVE</div><h2>Memory Archive</h2><p>Final report, friendship timeline, rating ও শেষ surprise</p></div><span class="portal-count">ZONE 06</span></div>
+ <div class="portal-content"><section class="wrap"><div class="surprise"><div class="eyebrow">FINAL REPORT / CLASSIFIED</div><h2 class="heading">Case remains <span class="yellow">unsolved.</span></h2><p class="review">Subject is still active. Confidence is stable. Logic is being monitored. Friends are advised to maintain a safe distance during unnecessary lectures.</p><p style="color:#999">এই রিপোর্ট বন্ধুত্বপূর্ণ উদ্দেশ্যে তৈরি। অভিযুক্তকে কেক খাওয়ানোর পর ক্ষমা চাওয়া যেতে পারে—প্রয়োজনে।</p></div></section>
 <section class="wrap"><div class="eyebrow">ARCHIVE / FRIENDSHIP RECORD</div><h2 class="heading">A long history of <span class="yellow">tolerating.</span></h2><div class="timeline"><div class="event"><b>CLASS 6 / 7 — THE BEGINNING</b><p>সেই সময় পরিচয়। কেউ জানত না, এই বন্ধুত্ব এত লম্বা চলবে—বিশেষ করে তোমার ধৈর্যের ওপর এত চাপ পড়বে।</p></div><div class="event"><b>SCHOOL → COLLEGE</b><p>একসাথে স্কুল, তারপর কলেজ লাইফ। জুনুর নানা version-এর সাক্ষী হওয়া।</p></div><div class="event"><b>NOW — DIFFERENT CAMPUSES</b><p>জুনু ভোলা সরকারি কলেজে Mathematics, আর তুমি বরিশাল সরকারি কলেজে Soil Science। কলেজ আলাদা, department আলাদা, কিন্তু roast করার অধিকার অটুট।</p></div></div></section>
 <section class="wrap"><div class="eyebrow">INDEPENDENT REVIEW</div><h2 class="heading">Friendship <span class="yellow">rating.</span></h2><div class="card"><div class="review">“এত বছর ধরে জুনুকে সহ্য করছি। এটা বন্ধুত্ব না, <span>এটা ধৈর্যের আন্তর্জাতিক পরীক্ষা।</span>”</div><div class="meter"><i></i></div><p>Friendship level: 100% • Patience level: critically low • Refund: not available.</p></div></section>
-<section class="wrap"><div class="surprise"><div class="eyebrow">ONE LAST THING</div><h2 class="heading">Birthday <span class="yellow">Surprise.</span></h2><p style="color:#aaa;line-height:1.7">এতক্ষণ roast হলো। এবার ভেতরের মানুষটার জন্য ছোট্ট একটা message—কিন্তু বেশি emotional হয়ে যাস না।</p><button class="btn" onclick="reveal()">CLICK IF YOU DARE 🎁</button><div class="hidden" id="message">Happy Birthday, Junu! 🎂<br>বয়স আরেক বছর বাড়ল—এবার অন্তত একটু responsible হওয়ার চেষ্টা করিস। নিজের মতো থাক, ভালো থাক, সুস্থ থাক, আর আমাদের বিরক্ত করার energy যেন কখনো কমে না যায়।<br><b class="yellow">Respect, bro. Now go eat cake. 🤝</b></div></div></section>
+<section class="wrap"><div class="surprise"><div class="eyebrow">ONE LAST THING</div><h2 class="heading">Birthday <span class="yellow">Surprise.</span></h2><p style="color:#aaa;line-height:1.7">এতক্ষণ roast হলো। এবার ভেতরের মানুষটার জন্য ছোট্ট একটা message—কিন্তু বেশি emotional হয়ে যাস না।</p><button class="btn" onclick="reveal()">CLICK IF YOU DARE 🎁</button><div class="hidden" id="message">Happy Birthday, Junu! 🎂<br>বয়স আরেক বছর বাড়ল—এবার অন্তত একটু responsible হওয়ার চেষ্টা করিস। নিজের মতো থাক, ভালো থাক, সুস্থ থাক, আর আমাদের বিরক্ত করার energy যেন কখনো কমে না যায়।<br><b class="yellow">Respect, bro. Now go eat cake. 🤝</b></div></div></section></div>
+ </div>
 </main><footer>MADE WITH QUESTIONABLE RESPECT BY YOUR FRIEND • THE JUNU INCIDENT © 2026</footer>
 <script>
 
