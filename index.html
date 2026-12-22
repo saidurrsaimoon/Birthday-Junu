@@ -97,6 +97,44 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
 <header><div class="logo">JUNU.EXE</div><div>OFFICIAL BIRTHDAY INVESTIGATION</div></header>
 <main>
 <section class="hero"><div><div class="tag">⚠ PUBLIC NOTICE • BIRTHDAY ALERT</div><h1>THE <span>JUNU</span> INCIDENT.</h1><p>আজকের দিনে পৃথিবীতে এক বিশেষ ঘটনা ঘটেছিল। তারপর থেকে বন্ধুমহলে শান্তি বলে কিছু নেই।</p><button class="btn" onclick="document.querySelector('#case').scrollIntoView()">OPEN THE CASE ↓</button><div class="scroll">SCROLL TO WITNESS THE NONSENSE</div></div></section>
+
+<section class="wrap" id="birthday-dashboard">
+ <div class="eyebrow">BIRTHDAY CONTROL ROOM / LIVE DATA</div>
+ <h2 class="heading">Junu's <span class="yellow">birthday dashboard.</span></h2>
+ <div class="card" style="text-align:center;border-color:#806a20">
+  <div class="num">🎂 DATE OF BIRTH • 22 DECEMBER 2007</div>
+  <h3 style="font-size:clamp(28px,6vw,48px);color:#ffd43b;margin:18px 0">HAPPY 19TH BIRTHDAY, JUNU!</h3>
+  <p>জন্মদিনের হিসাব এখন live চলছে। সময়ের সঙ্গে সঙ্গে বয়সের সেকেন্ডও বাড়বে!</p>
+  <div class="grid" style="margin-top:24px">
+   <div class="card"><div class="num">CURRENT AGE</div><h3 id="ageYears">19 years</h3><p>বছর • মাস • দিন</p><h3 id="ageDays" class="yellow">6,940 days</h3><p>জন্ম থেকে মোট দিন</p></div>
+   <div class="card"><div class="num">LIFETIME COUNTER</div><h3 id="ageSeconds" class="yellow" style="font-size:clamp(22px,4vw,34px)">599,616,000</h3><p>আনুমানিক মোট সেকেন্ড<br>(জন্মতারিখের শুরু থেকে)</p></div>
+   <div class="card"><div class="num">NEXT BIRTHDAY COUNTDOWN</div><h3 id="nextBirthday" class="yellow">22 DEC 2027</h3><h3 id="birthdayCountdown">Loading…</h3><p>দিন • ঘণ্টা • মিনিট • সেকেন্ড বাকি</p></div>
+  </div>
+  <p id="birthdayStatus" class="yellow" style="margin-top:18px;font-weight:900">LIVE BIRTHDAY SYSTEM ONLINE ⚡</p>
+ </div>
+</section>
+<section class="wrap">
+ <div class="eyebrow">JUNU'S LEVEL-UP HISTORY</div><h2 class="heading">19 years of <span class="yellow">updates.</span></h2>
+ <div class="grid">
+  <div class="card"><div class="num">LEVEL 01</div><h3>2007 — Spawned</h3><p>পৃথিবীতে JUNU নামের character-এর entry. Nobody knew the chaos was loading.</p></div>
+  <div class="card"><div class="num">LEVEL 06+</div><h3>School Era</h3><p>বন্ধুত্ব, দুষ্টুমি আর গল্পের শুরু। ভবিষ্যতের roast archive-এর foundation তৈরি।</p></div>
+  <div class="card"><div class="num">LEVEL 19</div><h3>Current Version</h3><p>Mathematics student, Free Fire enthusiast এবং confidence-এর lifetime premium subscriber.</p></div>
+ </div>
+</section>
+<section class="wrap">
+ <div class="eyebrow">PATCH NOTES / VERSION 19.0</div><h2 class="heading">What's new in <span class="yellow">Junu 19.0?</span></h2>
+ <div class="card"><div class="timeline">
+  <div class="event"><b>NEW FEATURE: AGE +1</b><p>বয়স ১৯। কিন্তু বুদ্ধির software update-এর জন্য আলাদা download লাগবে।</p></div>
+  <div class="event"><b>BUG FIX: NONE CONFIRMED</b><p>Over-smartness bug এখনো reproduce করা যাচ্ছে। Developer team investigating.</p></div>
+  <div class="event"><b>PERFORMANCE UPDATE</b><p>Free Fire, confidence এবং endless explanation—সবগুলো background-এ active.</p></div>
+  <div class="event"><b>COMING NEXT YEAR</b><p>Version 20.0 — নতুন বয়স, পুরোনো কাণ্ডকারখানা।</p></div>
+ </div></div>
+</section>
+<section class="wrap">
+ <div class="eyebrow">BIRTHDAY WISH GENERATOR</div><h2 class="heading">Generate a <span class="yellow">wish.</span></h2>
+ <div class="surprise"><div style="font-size:48px">🎁</div><p id="wishText" style="font-size:18px;line-height:1.7">একটা birthday wish তৈরি করো—Junu edition!</p><button class="btn" onclick="generateWish()">GENERATE WISH ✨</button></div>
+</section>
+
 <section class="wrap" id="case"><div class="eyebrow">CASE FILE Nº 001</div><h2 class="heading">Meet the <span class="yellow">Legend.</span></h2><div class="grid">
 <div class="card"><div class="num">01 / IDENTITY</div><h3>J U N U 🤡</h3><p>ভোলা সরকারি কলেজের Mathematics Department-এর এক রহস্যময় সদস্য। পরিচয়: Over-smartness-এর চলমান উদাহরণ।</p></div>
 <div class="card"><div class="num">02 / BRAIN STATUS</div><h3>Loading…</h3><p>কথা শুরু করার আগে confidence ১০০%। কথার শেষে যুক্তি খুঁজতে গেলে system not responding.</p></div>
@@ -221,4 +259,41 @@ document.addEventListener('DOMContentLoaded',()=>{
   [...grid.children].forEach((item,i)=>item.style.transitionDelay=Math.min(i*65,390)+'ms');
  });
 });
+
+/* JUNU birthday live counters — date-based estimate, Bangladesh time */
+function updateJunuBirthday(){
+ const now=new Date();
+ const dob=new Date('2007-12-22T00:00:00+06:00');
+ const elapsed=Math.max(0,now.getTime()-dob.getTime());
+ const totalDays=Math.floor(elapsed/86400000);
+ const totalSeconds=Math.floor(elapsed/1000);
+ let years=now.getFullYear()-2007;
+ const thisYearBirthday=new Date(now.getFullYear(),11,22);
+ if(now<thisYearBirthday) years--;
+ const lastBirthday=new Date(2007+years,11,22);
+ let months=now.getMonth()-lastBirthday.getMonth();
+ let dayPart=now.getDate()-lastBirthday.getDate();
+ if(dayPart<0){months--;dayPart+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+ if(months<0) months+=12;
+ const next=new Date(now.getFullYear(),11,22);
+ if(now>=next) next.setFullYear(next.getFullYear()+1);
+ const diff=Math.max(0,next-now);
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+ set('ageYears',years+' years • '+months+' months • '+dayPart+' days');
+ set('ageDays',totalDays.toLocaleString('en-US')+' days');
+ set('ageSeconds',totalSeconds.toLocaleString('en-US'));
+ set('nextBirthday','22 DEC '+next.getFullYear());
+ set('birthdayCountdown',d+'d '+h+'h '+m+'m '+s+'s');
+ set('birthdayStatus',now.getMonth()===11&&now.getDate()===22?'🎉 TODAY IS JUNU DAY! HAPPY BIRTHDAY!':'LIVE BIRTHDAY SYSTEM ONLINE ⚡');
+}
+updateJunuBirthday();setInterval(updateJunuBirthday,1000);
+const birthdayWishes=[
+ 'Happy Birthday, Junu! ১৯ বছরে পা দিলি—এবার confidence-এর সঙ্গে একটু common sense-ও update করিস! 😂',
+ 'জীবনে অনেক বড় হ, সুস্থ থাক, ভালো থাক। Free Fire-এ Booyah আর বাস্তব জীবনে success—দুটোই পাকাপাকি হোক! 🎂',
+ 'বন্ধুত্বের roast চলবেই, কিন্তু তোর জন্য শুভকামনা সবসময়। Happy Birthday, legend! 🤝',
+ 'নতুন বছরটা হোক হাসি, আনন্দ, ভালো ফলাফল আর অসংখ্য সুন্দর স্মৃতিতে ভরা।'
+];
+function generateWish(){const el=document.getElementById('wishText');el.textContent=birthdayWishes[Math.floor(Math.random()*birthdayWishes.length)];el.style.animation='resultPop .5s ease';}
+
 </script></body></html>
