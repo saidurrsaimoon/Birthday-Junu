@@ -6,6 +6,27 @@
 <style>
 :root{--bg:#0b0b0c;--panel:#171719;--yellow:#ffd43b;--muted:#a5a5aa;--white:#f7f7f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}a{color:inherit}.noise{position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #29292c;font-size:12px;letter-spacing:2px;color:var(--muted)}.logo{font-weight:900;color:var(--yellow)}.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;background:radial-gradient(ellipse at 50% 45%,#33290d 0%,#15130d 27%,#0b0b0c 68%)}.tag{display:inline-block;border:1px solid #66531a;color:var(--yellow);padding:9px 14px;border-radius:99px;font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(52px,12vw,142px);line-height:.85;letter-spacing:-.09em;margin:25px 0 15px;font-weight:1000}.hero h1 span{color:var(--yellow);display:block;text-shadow:0 0 45px #ffd43b35}.hero p{color:#c4c4c8;font-size:clamp(15px,2vw,19px);max-width:600px;line-height:1.7;margin:22px auto}.btn{border:0;background:var(--yellow);color:#111;padding:15px 22px;border-radius:8px;font-weight:950;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 30px #ffd43b25;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ffd43b45}.scroll{margin-top:55px;color:#777;font-size:11px;letter-spacing:3px}.wrap{max-width:1080px;margin:auto;padding:90px 22px}.eyebrow{color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:3px}.heading{font-size:clamp(34px,6vw,62px);letter-spacing:-3px;margin:12px 0 35px;line-height:1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid #29292c;border-radius:15px;padding:24px;min-height:180px;transition:.25s}.card:hover{border-color:#806a20;transform:translateY(-4px)}.card .num{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:2px}.card h3{font-size:20px;margin:17px 0 8px}.card p{color:#aaaab0;line-height:1.65;margin:0;font-size:14px}.friend-photo{width:min(100%,680px);display:block;margin:0 auto;border-radius:18px;border:1px solid #5b4a18;box-shadow:0 20px 70px #0009;filter:saturate(.88)}.photo{background:linear-gradient(135deg,#1b1b1d,#242012);border:1px dashed #76601f;border-radius:18px;min-height:290px;display:grid;place-items:center;text-align:center;padding:25px}.photo strong{display:block;font-size:25px;margin:12px}.photo small{color:#aaa;line-height:1.6}.photo .emoji{font-size:48px}.timeline{border-left:2px solid #5b4a18;margin-left:8px;padding-left:25px}.event{position:relative;margin:25px 0}.event:before{content:'';position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:0 0 15px #ffd43b}.event b{color:var(--yellow)}.event p{color:#aaa;margin:6px 0;line-height:1.6}.review{font-size:clamp(21px,4vw,36px);line-height:1.35;font-weight:850;letter-spacing:-1px}.review span{color:var(--yellow)}.meter{height:12px;background:#29292c;border-radius:20px;overflow:hidden;margin:20px 0}.meter i{display:block;width:97%;height:100%;background:linear-gradient(90deg,#e7a900,var(--yellow));border-radius:20px}.surprise{background:linear-gradient(135deg,#211b0b,#171719);border:1px solid #65511a;border-radius:20px;padding:45px 25px;text-align:center}.hidden{display:none;margin:28px auto 0;max-width:650px;color:#fff;line-height:1.8;font-size:18px}.hidden.show{display:block;animation:pop .5s ease}@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}footer{text-align:center;border-top:1px solid #29292c;padding:35px 20px;color:#777;font-size:12px;letter-spacing:1px}.yellow{color:var(--yellow)}@media(max-width:700px){header{padding:18px 20px}.grid{grid-template-columns:1fr}.wrap{padding:65px 20px}.hero{min-height:82vh}.card{min-height:unset}}
+
+/* motion pack */
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.hero .tag{animation:tagPulse 2.8s ease-in-out infinite}
+.hero h1{animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation:fadeUp .9s .18s both}
+.hero .btn{animation:fadeUp .9s .32s both}
+.card{animation:cardGlow 5s ease-in-out infinite alternate}
+.card:nth-child(2n){animation-delay:.8s}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.96)}
+.friend-photo{transition:transform .5s ease,filter .5s ease}
+.friend-photo:hover{transform:scale(1.015) rotate(-.4deg);filter:saturate(1.15)}
+.wrap{animation:fadeUp .8s ease both}
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes tagPulse{50%{box-shadow:0 0 22px #ffd43b28}}
+@keyframes cardGlow{from{box-shadow:0 0 0 #ffd43b00}to{box-shadow:0 10px 32px #ffd43b0b}}
+ .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal-on-scroll.is-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body><div class="noise"></div>
@@ -105,7 +126,17 @@ function nextQuiz(){qi=(qi+1)%quiz.length;document.getElementById('quizQuestion'
 const futures=['ভবিষ্যতে সে Mathematics-এর এমন equation solve করবে, যার answer হবে: “আরেকটু explain করি…”','একদিন Free Fire-এ Booyah পাবে, তারপর ৪৫ মিনিট ধরে victory speech দেবে।','তার confidence দেখে একদিন Google নিজেই বলবে: “তুমি একটু কম জানো?”','আগামী বছরও সে বলবে—“ভাই, আমার plan একদম set!” কিন্তু plan কোথায়, সেটা secret.','একদিন সে নিজের over-smartness নিয়ে research paper লিখবে এবং নিজেই নিজের supervisor হবে।'];
 function predictJunu(){document.getElementById('futureText').textContent='🔮 '+futures[Math.floor(Math.random()*futures.length)];document.getElementById('futureText').classList.add('show');}
 function scanJunu(){const r=['Free Fire Addiction: 90% • Over-smartness: 100% • Drama Queen: 99% 🤡','Free Fire Addiction: 90% • Confidence: 100% • Patience: 2% 🎤','Free Fire Addiction: 90% • Excuses: 99% • Blame teammate: 100% 🎮','Trend radar: 95% • Common sense update: Pending ⏳'];document.getElementById('scanResult').textContent='SCAN COMPLETE: '+r[Math.floor(Math.random()*r.length)];document.getElementById('scanResult').classList.add('show');}
-\nfunction reveal(){document.getElementById('message').classList.toggle('show');confetti()}
+
+function reveal(){document.getElementById('message').classList.toggle('show');confetti()}
 function confetti(){const colors=['#ffd43b','#fff','#e8a900'];for(let i=0;i<85;i++){const e=document.createElement('b');e.style.cssText='position:fixed;z-index:9;top:-12px;left:'+Math.random()*100+'vw;width:7px;height:12px;background:'+colors[i%3]+';pointer-events:none;border-radius:2px;animation:fall '+(2+Math.random()*2)+'s linear forwards;transform:rotate('+Math.random()*360+'deg)';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 const style=document.createElement('style');style.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}';document.head.appendChild(style);
+
+/* safe scroll reveal and ambient effects */
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.wrap,.card,.surprise,.friend-photo').forEach(el=>el.classList.add('reveal-on-scroll'));
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal-on-scroll').forEach(el=>io.observe(el));
+ }else{document.querySelectorAll('.reveal-on-scroll').forEach(el=>el.classList.add('is-visible'))}
+});
 </script></body></html>
