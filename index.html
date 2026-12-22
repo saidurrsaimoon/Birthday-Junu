@@ -106,7 +106,7 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
   <h3 style="font-size:clamp(28px,6vw,48px);color:#ffd43b;margin:18px 0">HAPPY 19TH BIRTHDAY, JUNU!</h3>
   <p>জন্মদিনের হিসাব এখন live চলছে। সময়ের সঙ্গে সঙ্গে বয়সের সেকেন্ডও বাড়বে!</p>
   <div class="grid" style="margin-top:24px">
-   <div class="card"><div class="num">CURRENT AGE</div><h3 id="ageYears">19 years</h3><p>বছর • মাস • দিন</p><h3 id="ageDays" class="yellow">6,940 days</h3><p>জন্ম থেকে মোট দিন</p></div>
+   <div class="card"><div class="num">CURRENT AGE • LIVE</div><h3 id="ageYears">19 years</h3><p>বছর • মাস • দিন</p><h3 id="ageDays" class="yellow">6,940 days</h3><p>জন্ম থেকে মোট দিন</p><div class="num" style="margin-top:16px">TODAY'S TIME ELAPSED</div><h3 id="ageClock" class="yellow">00 দিন • 00 ঘণ্টা • 00 মিনিট • 00 সেকেন্ড</h3><p>সর্বশেষ জন্মদিন থেকে এখন পর্যন্ত</p></div>
    <div class="card"><div class="num">LIFETIME COUNTER</div><h3 id="ageSeconds" class="yellow" style="font-size:clamp(22px,4vw,34px)">599,616,000</h3><p>আনুমানিক মোট সেকেন্ড<br>(জন্মতারিখের শুরু থেকে)</p></div>
    <div class="card"><div class="num">NEXT BIRTHDAY COUNTDOWN</div><h3 id="nextBirthday" class="yellow">22 DEC 2027</h3><h3 id="birthdayCountdown">Loading…</h3><p>দিন • ঘণ্টা • মিনিট • সেকেন্ড বাকি</p></div>
   </div>
@@ -280,8 +280,11 @@ function updateJunuBirthday(){
  const diff=Math.max(0,next-now);
  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
- set('ageYears',years+' years • '+months+' months • '+dayPart+' days');
- set('ageDays',totalDays.toLocaleString('en-US')+' days');
+ set('ageYears',years+' বছর • '+months+' মাস • '+dayPart+' দিন');
+ set('ageDays',totalDays.toLocaleString('en-US')+' দিন');
+ const sinceLast=now-lastBirthday;
+ const ed=Math.floor(sinceLast/86400000), eh=Math.floor(sinceLast%86400000/3600000), em=Math.floor(sinceLast%3600000/60000), es=Math.floor(sinceLast%60000/1000);
+ set('ageClock',ed+' দিন • '+eh+' ঘণ্টা • '+em+' মিনিট • '+es+' সেকেন্ড');
  set('ageSeconds',totalSeconds.toLocaleString('en-US'));
  set('nextBirthday','22 DEC '+next.getFullYear());
  set('birthdayCountdown',d+'d '+h+'h '+m+'m '+s+'s');
