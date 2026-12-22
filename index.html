@@ -193,9 +193,93 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 .portal-nav a:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:700px){.portal{margin:14px 10px;border-radius:19px}.portal-cover{min-height:135px;padding:20px 17px;gap:13px}.portal-icon{width:52px;height:52px;border-radius:15px;font-size:27px}.portal-count{font-size:8px}.portal-content{padding:5px 5px 12px}.portal-content .wrap{padding:35px 13px}.portal-nav{padding:10px 12px}}
 
+
+/* 3D BIRTHDAY WORLD — complete visual recreation layer */
+:root{--bg:#100d25;--panel:#211a42;--yellow:#ffe27a;--white:#fff9ff;--muted:#c2b8dc;--pink:#ff80bd;--cyan:#7be9ff;--mint:#8cf4cf;--violet:#bca4ff;--orange:#ffc17b}
+body{background:radial-gradient(ellipse at 50% -15%,#49317b 0,transparent 42%),radial-gradient(circle at 8% 60%,#39235a 0,transparent 30%),linear-gradient(160deg,#100d25,#171039 48%,#0c1732);background-attachment:fixed}
+.noise{opacity:.035}
+header{background:#17112dcc;border-bottom:1px solid #ffffff20;backdrop-filter:blur(18px);padding:17px 6%;position:relative;z-index:5}
+.logo{font-size:16px;letter-spacing:2px;color:#ffe27a;text-shadow:0 0 18px #ff9edc88}
+.portal-nav{position:sticky;top:0;z-index:50;display:flex;gap:9px;overflow-x:auto;padding:12px max(18px,calc((100vw - 1120px)/2));background:#130f2bd9;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(18px);scrollbar-width:thin}
+.portal-nav a{flex:0 0 auto;text-decoration:none;border:1px solid #ffffff25;background:linear-gradient(145deg,#ffffff18,#ffffff08);padding:10px 15px;border-radius:999px;color:#f9edff;font-size:12px;font-weight:850;transition:.25s}
+.portal-nav a:hover,.portal-nav a:focus-visible{transform:translateY(-3px);background:linear-gradient(120deg,#ff80bd55,#8c7aff55);border-color:#ffc7ec}
+.hero{min-height:90vh;background:radial-gradient(ellipse at 50% 55%,#7d3a9b 0,#382b70 24%,#17123c 54%,#100d25 78%);isolation:isolate}
+.hero:before{background:conic-gradient(from 0deg,transparent 0 55%,#ffb3e622 65%,#8beaff22 76%,transparent 86%);inset:-25%}
+.hero h1{letter-spacing:-.075em;text-shadow:0 15px 0 #27164d,0 22px 40px #08051c}
+.hero h1 span{background:linear-gradient(110deg,#fff5bd,#ff9bcf 35%,#a8a0ff 65%,#8ff3ff);background-size:200%;background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 15px #ff80bd55)}
+.hero .tag{background:#ffffff12;border-color:#ffc3e877;color:#ffe6f5;box-shadow:0 8px 30px #ff8dc533}
+.btn{border-radius:16px;background:linear-gradient(135deg,#ffe78d,#ff9fcf 55%,#b4a0ff);color:#25143d;box-shadow:0 9px 0 #5b347c,0 17px 32px #07051c66;font-weight:1000}
+.btn:hover{box-shadow:0 5px 0 #5b347c,0 13px 30px #ff9fcf55}
+.portal{margin:34px auto;max-width:1160px;border:1px solid var(--portal-border);border-radius:30px;background:linear-gradient(155deg,color-mix(in srgb,var(--portal-bg),#fff 7%),#17112e 68%);box-shadow:0 24px 70px #05031399, inset 0 1px #ffffff20;overflow:hidden;transform:translateZ(0)}
+.portal-cover{position:relative;min-height:185px;padding:32px 38px;background:var(--portal-cover);overflow:hidden;isolation:isolate}
+.portal-cover:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:6%;top:-100px;border-radius:50%;border:1px solid #ffffff55;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff08,0 0 70px #ffffff20;animation:worldOrbit 18s linear infinite}
+.portal-cover:after{content:"✦  ·  ✧     ✦       ·    ✧";position:absolute;right:5%;bottom:18px;color:#fff9;font-size:clamp(20px,4vw,42px);letter-spacing:13px;transform:rotate(-8deg);pointer-events:none}
+.portal-icon{width:72px;height:72px;border-radius:23px;background:#ffffff22;border:1px solid #ffffff55;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff66;display:grid;place-items:center;font-size:38px;transform:rotate(-7deg);text-shadow:0 6px 12px #0005}
+.portal-cover h2{font-size:clamp(27px,5vw,44px);letter-spacing:-1.5px;text-shadow:0 5px 18px #0004}
+.portal-cover p{color:#fffD}
+.portal-content{background:linear-gradient(180deg,#17112caa,#120e25)}
+.wrap{max-width:1050px;padding:76px 28px}
+.heading{letter-spacing:-2px;text-shadow:0 8px 28px #05031366}
+.card,.surprise,.age-tile,.next-bday{border-radius:24px;box-shadow:0 16px 35px #05031355,inset 0 1px #ffffff12;transform-style:preserve-3d}
+.card{background:linear-gradient(145deg,#302650,#1b1737 70%);border:1px solid #ffffff20}
+.card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 22px 45px #05031388,0 0 25px #bda3ff17}
+.card h3{color:#fff0f8}
+.card p{color:#d4cbe4}
+.age-tile{background:linear-gradient(145deg,#5a3a80,#28234e);border-color:#ffffff35}
+.age-tile:nth-child(2){background:linear-gradient(145deg,#8b376b,#38234f)}
+.age-tile:nth-child(3){background:linear-gradient(145deg,#286b80,#1d3154)}
+.age-tile:nth-child(4){background:linear-gradient(145deg,#26765f,#1b3b4d)}
+.age-tile:nth-child(5){background:linear-gradient(145deg,#8a5633,#3e2a4d)}
+.age-tile:nth-child(6){background:linear-gradient(145deg,#405a9a,#29234f)}
+.age-tile strong{ text-shadow:0 5px 20px #05031388}
+.counter-foot>div{border-radius:18px;background:linear-gradient(135deg,#282451,#1a2145);border-color:#ffffff25}
+.next-bday{background:linear-gradient(120deg,#773d78,#354a8c,#23736f);border-color:#ffffff44}
+.surprise{background:linear-gradient(135deg,#42234d,#22204b 60%,#174b58);border-color:#ffffff35}
+.timeline{border-color:#a78bfa}
+.event:before{background:#ff9dcf;box-shadow:0 0 20px #ff9dcf}
+.meter{background:#ffffff20}.meter i{background:linear-gradient(90deg,#ff83bd,#a88cff,#7be9ff)}
+footer{background:#100d25;color:#b9a9d8;border-color:#ffffff1c}
+.world-floaters{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.world-balloon{position:absolute;bottom:-150px;width:45px;height:58px;border-radius:52% 48% 48% 52%;opacity:.22;filter:drop-shadow(0 8px 12px #0003);animation:balloonRise linear infinite}
+.world-balloon:after{content:"";position:absolute;left:50%;top:56px;height:90px;border-left:1px solid #ffffff77}
+.world-balloon:nth-child(1){left:8%;background:#ff86bf;animation-duration:22s}
+.world-balloon:nth-child(2){left:27%;background:#8deaff;animation-duration:27s;animation-delay:-10s;transform:scale(.7)}
+.world-balloon:nth-child(3){left:72%;background:#bca4ff;animation-duration:24s;animation-delay:-5s}
+.world-balloon:nth-child(4){left:91%;background:#ffcf7a;animation-duration:30s;animation-delay:-17s;transform:scale(.8)}
+#worldIntro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 40%,#70458f,#1b1741 48%,#0d0a20);transition:opacity .6s,visibility .6s}
+#worldIntro.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{width:min(560px,100%);padding:34px 25px;text-align:center;border:1px solid #ffffff3d;border-radius:30px;background:linear-gradient(145deg,#ffffff20,#ffffff08);backdrop-filter:blur(18px);box-shadow:0 30px 90px #05031399}
+.intro-cake{font-size:clamp(70px,18vw,120px);filter:drop-shadow(0 15px 20px #0006);animation:cakeBounce 2.2s ease-in-out infinite}
+.intro-card h2{font-size:clamp(30px,8vw,48px);margin:12px 0;background:linear-gradient(90deg,#ffe78d,#ff9fcf,#9eeaff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro-card p{color:#eee0ff;line-height:1.7}
+.world-dock{position:fixed;right:14px;bottom:14px;z-index:80;display:flex;flex-direction:column;gap:8px}
+.world-dock button{border:1px solid #ffffff45;background:#211941eF;color:#fff;padding:12px 14px;border-radius:16px;box-shadow:0 10px 28px #05031377;backdrop-filter:blur(14px);font-weight:850;cursor:pointer}
+.world-dock button:hover{transform:translateY(-3px);background:#593b79}
+.world-modal{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:20px;background:#080617d9;backdrop-filter:blur(10px)}
+.world-modal.open{display:grid}
+.world-modal-box{width:min(560px,100%);max-height:85vh;overflow:auto;padding:25px;border:1px solid #ffffff44;border-radius:25px;background:linear-gradient(145deg,#382653,#191633);box-shadow:0 30px 90px #0009}
+.world-modal-box h2{color:#ffe2a0}
+.world-modal-box p{color:#e1d7f1;line-height:1.7}
+.world-modal-box input{max-width:100%;color:white}
+#memoryPreview{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+#memoryPreview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;border:1px solid #ffffff55}
+.world-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;margin:5px;border-radius:999px;background:#ffffff15;border:1px solid #ffffff2a;color:#fff0cb;font-size:12px;font-weight:850}
+.world-extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.world-extra-grid .card{min-height:unset}
+#worldToast{position:fixed;left:50%;bottom:20px;z-index:190;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24183e;color:#fff;padding:12px 18px;border:1px solid #ffffff44;border-radius:999px;box-shadow:0 12px 30px #0008;transition:.3s}
+#worldToast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes worldOrbit{to{transform:rotate(360deg)}}
+@keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-60vh) rotate(8deg)}100%{transform:translateY(-125vh) rotate(-5deg)}}
+@keyframes cakeBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@media(max-width:700px){.portal{margin:16px 9px;border-radius:23px}.portal-cover{min-height:150px;padding:22px 18px}.wrap{padding:48px 17px}.hero{min-height:82vh}.world-extra-grid{grid-template-columns:1fr}.world-dock{right:8px;bottom:8px}.world-dock button{padding:10px 11px;font-size:11px}#memoryPreview{grid-template-columns:repeat(2,1fr)}.intro-card{padding:28px 19px}}
+@media(prefers-reduced-motion:reduce){.world-balloon,.intro-cake{animation:none!important}}
+
 </style>
 </head>
 <body><div class="noise"></div>
+<div class="world-floaters" aria-hidden="true"><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i></div>
+<div id="worldIntro"><div class="intro-card"><div class="intro-cake">🎂</div><div class="tag">WELCOME TO A SPECIAL DAY</div><h2>JUNU BIRTHDAY WORLD</h2><p>একটা কেক, একগাদা স্মৃতি, আর বন্ধুত্বপূর্ণ পরিমাণে roast! Junu-র birthday universe-এ স্বাগতম।</p><button class="btn" onclick="enterBirthdayWorld()">ENTER THE WORLD ✨</button><p style="font-size:11px;opacity:.7;margin-top:16px">3D-inspired • Interactive • Made for Junu</p></div></div>
+
 <header><div class="logo">JUNU.EXE</div><div>OFFICIAL BIRTHDAY INVESTIGATION</div></header>
 <nav class="portal-nav" aria-label="Website sections">
  <a href="#birthday-zone">🎂 Birthday HQ</a><a href="#profile-zone">🪪 Profile</a><a href="#roast-zone">🔥 Roast Lab</a><a href="#friend-zone">🤝 Friendship</a><a href="#game-zone">🎮 Arcade</a><a href="#memory-zone">📚 Archive</a>
@@ -343,6 +427,20 @@ main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171
 <section class="wrap"><div class="eyebrow">INDEPENDENT REVIEW</div><h2 class="heading">Friendship <span class="yellow">rating.</span></h2><div class="card"><div class="review">“এত বছর ধরে জুনুকে সহ্য করছি। এটা বন্ধুত্ব না, <span>এটা ধৈর্যের আন্তর্জাতিক পরীক্ষা।</span>”</div><div class="meter"><i></i></div><p>Friendship level: 100% • Patience level: critically low • Refund: not available.</p></div></section>
 <section class="wrap"><div class="surprise"><div class="eyebrow">ONE LAST THING</div><h2 class="heading">Birthday <span class="yellow">Surprise.</span></h2><p style="color:#aaa;line-height:1.7">এতক্ষণ roast হলো। এবার ভেতরের মানুষটার জন্য ছোট্ট একটা message—কিন্তু বেশি emotional হয়ে যাস না।</p><button class="btn" onclick="reveal()">CLICK IF YOU DARE 🎁</button><div class="hidden" id="message">Happy Birthday, Junu! 🎂<br>বয়স আরেক বছর বাড়ল—এবার অন্তত একটু responsible হওয়ার চেষ্টা করিস। নিজের মতো থাক, ভালো থাক, সুস্থ থাক, আর আমাদের বিরক্ত করার energy যেন কখনো কমে না যায়।<br><b class="yellow">Respect, bro. Now go eat cake. 🤝</b></div></div></section></div>
  </div>
+
+<section class="wrap" id="world-extras">
+ <div class="eyebrow">BONUS DIMENSION / WORLD UNLOCKS</div>
+ <h2 class="heading">Birthday World <span class="yellow">extras.</span></h2>
+ <div class="world-extra-grid">
+  <div class="card"><div class="num">🎖️ ACHIEVEMENT SYSTEM</div><h3>Unlock your badges</h3><p>সাইট ঘুরে দেখো, গেম খেলো, surprise খোলো—নিজের birthday explorer badges সংগ্রহ করো।</p><button class="btn" onclick="unlockWorldBadge('explorer')">UNLOCK EXPLORER</button></div>
+  <div class="card"><div class="num">🎈 CELEBRATION MODE</div><h3>Make it rain confetti</h3><p>এক ক্লিকে পুরো স্ক্রিনে birthday celebration শুরু করো।</p><button class="btn" onclick="confetti();worldToast('Celebration mode activated! 🎉')">CELEBRATE 🎉</button></div>
+  <div class="card"><div class="num">📸 MEMORY GALLERY</div><h3>Your own photo wall</h3><p>নিজের ফোন থেকে ছবি বেছে নাও। ছবিগুলো এই browser session-এ preview হবে।</p><button class="btn" onclick="openWorldModal('galleryModal')">ADD PHOTOS 📷</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="num">🏅 YOUR BIRTHDAY WORLD COLLECTION</div><h3>Unlocked badges</h3><div id="worldBadges"><span class="world-badge">🔒 No badge unlocked yet</span></div></div>
+</section>
+<div class="world-dock"><button onclick="openWorldModal('galleryModal')">📸 Gallery</button><button onclick="confetti();worldToast('Birthday magic! 🎊')">🎉 Party</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button></div>
+<div class="world-modal" id="galleryModal" onclick="if(event.target===this)closeWorldModal('galleryModal')"><div class="world-modal-box"><button class="btn" style="float:right;padding:8px 12px" onclick="closeWorldModal('galleryModal')">CLOSE ✕</button><h2>📸 Junu Memory Gallery</h2><p>ফোন থেকে ছবি নির্বাচন করো। ছবিগুলো তোমার ব্রাউজারেই preview হবে; ওয়েবসাইটে upload হবে না।</p><input id="memoryFiles" type="file" accept="image/*" multiple onchange="previewWorldPhotos(event)"><div id="memoryPreview"></div></div></div>
+<div id="worldToast" role="status"></div>
 </main><footer>MADE WITH QUESTIONABLE RESPECT BY YOUR FRIEND • THE JUNU INCIDENT © 2026</footer>
 <script>
 
@@ -419,5 +517,17 @@ const birthdayWishes=[
  'নতুন বছরটা হোক হাসি, আনন্দ, ভালো ফলাফল আর অসংখ্য সুন্দর স্মৃতিতে ভরা।'
 ];
 function generateWish(){const el=document.getElementById('wishText');el.textContent=birthdayWishes[Math.floor(Math.random()*birthdayWishes.length)];el.style.animation='resultPop .5s ease';}
+
+
+/* Birthday World interactions */
+function enterBirthdayWorld(){const el=document.getElementById('worldIntro');if(el)el.classList.add('dismissed');unlockWorldBadge('visitor');worldToast('Welcome to Junu Birthday World! 🎂');}
+function openWorldModal(id){const el=document.getElementById(id);if(el)el.classList.add('open');}
+function closeWorldModal(id){const el=document.getElementById(id);if(el)el.classList.remove('open');}
+function worldToast(message){const el=document.getElementById('worldToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.worldToastTimer);window.worldToastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+const worldBadgeNames={visitor:'🌟 Birthday World Visitor',explorer:'🧭 World Explorer',gamer:'🎮 Arcade Challenger',surprise:'🎁 Surprise Unlocked'};
+function unlockWorldBadge(key){const el=document.getElementById('worldBadges');if(!el)return;const label=worldBadgeNames[key]||'✨ Birthday Badge';if([...el.children].some(x=>x.dataset.badge===key)){worldToast('Badge already unlocked! 🏅');return;}if(el.querySelector('[data-empty]'))el.innerHTML='';const b=document.createElement('span');b.className='world-badge';b.dataset.badge=key;b.textContent=label;el.appendChild(b);worldToast('New badge unlocked: '+label);}
+function previewWorldPhotos(event){const out=document.getElementById('memoryPreview');if(!out)return;out.innerHTML='';[...event.target.files].filter(f=>f.type.startsWith('image/')).slice(0,12).forEach(file=>{const img=document.createElement('img');const reader=new FileReader();reader.onload=()=>img.src=reader.result;reader.readAsDataURL(file);img.alt='Selected birthday memory';out.appendChild(img);});worldToast('Selected photos are ready to preview 📸');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.world-modal.open').forEach(x=>x.classList.remove('open'));});
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.portal .card').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(pointer:fine)').matches){const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-3px)';}});card.addEventListener('pointerleave',()=>card.style.transform='');});}); 
 
 </script></body></html>
