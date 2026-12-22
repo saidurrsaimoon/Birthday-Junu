@@ -91,6 +91,71 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
 @keyframes resultPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:700px){body:before,body:after{filter:blur(55px);opacity:.09}.card:hover{transform:none}.friend-photo{animation-duration:9s}.hero:after{bottom:5%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* MULTICOLOR SECTION THEMES — every chapter has its own visual identity */
+:root{--pink:#ff5da2;--cyan:#48d9ff;--mint:#55e6b1;--violet:#a78bfa;--orange:#ff9b54;--blue:#6ea8ff}
+.age-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.age-tile{min-height:145px;border-radius:19px;padding:20px 14px;text-align:center;background:linear-gradient(145deg,#211b39,#151725);border:1px solid #8b72ef66;box-shadow:0 12px 35px #0004;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.age-tile:nth-child(2){background:linear-gradient(145deg,#3a1834,#1b1728);border-color:#ff5da277}
+.age-tile:nth-child(3){background:linear-gradient(145deg,#123a3b,#151d2a);border-color:#48d9ff77}
+.age-tile:nth-child(4){background:linear-gradient(145deg,#173b30,#171f2a);border-color:#55e6b177}
+.age-tile:nth-child(5){background:linear-gradient(145deg,#3b2b14,#1d1b25);border-color:#ffb45477}
+.age-tile:nth-child(6){background:linear-gradient(145deg,#172f4c,#171b2b);border-color:#6ea8ff77}
+.age-tile:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 40px #0007}
+.age-tile small,.next-bday small{display:block;font-size:10px;letter-spacing:1.5px;font-weight:900;color:#d8d1ff}
+.age-tile strong{display:block;font-size:clamp(38px,7vw,65px);line-height:1.15;margin:12px 0 5px;color:#fff;text-shadow:0 0 25px #a78bfa88;font-variant-numeric:tabular-nums}
+.age-tile:nth-child(2) strong{color:#ff8bc0}.age-tile:nth-child(3) strong{color:#62e6ff}.age-tile:nth-child(4) strong{color:#65efbd}.age-tile:nth-child(5) strong{color:#ffc16c}.age-tile:nth-child(6) strong{color:#8bbaff}
+.age-tile span{font-size:12px;color:#c9c9d6}
+.counter-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.counter-foot>div{padding:17px;border-radius:14px;background:#161b2b;border:1px solid #526a9b66}
+.counter-foot b,.counter-foot span{display:block}.counter-foot b{color:#8bc6ff;font-size:clamp(19px,3vw,27px);font-variant-numeric:tabular-nums}.counter-foot span{color:#aaa;font-size:12px;margin-top:5px}
+.next-bday{margin-top:14px;padding:23px;border-radius:17px;text-align:center;background:linear-gradient(120deg,#40204b,#172b4a,#123b3c);border:1px solid #c084fc66}
+.next-bday h3{font-size:26px;margin:10px;color:#fff}.next-bday strong{font-size:clamp(24px,5vw,40px);color:#ffd5f0;font-variant-numeric:tabular-nums}.next-bday p{margin:8px 0 0;color:#c9c3d7}
+main>section.wrap:nth-of-type(2){background:linear-gradient(135deg,#17152d,#101b2c);border-block:1px solid #6f65c433}
+main>section.wrap:nth-of-type(3){background:linear-gradient(135deg,#2c172b,#171522);border-block:1px solid #d65caa33}
+main>section.wrap:nth-of-type(4){background:linear-gradient(135deg,#102d31,#121a27);border-block:1px solid #48d9ff33}
+main>section.wrap:nth-of-type(5){background:linear-gradient(135deg,#32200f,#171a27);border-block:1px solid #ffad5b33}
+main>section.wrap:nth-of-type(6){background:linear-gradient(135deg,#142d25,#171a27);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(7){background:linear-gradient(135deg,#1c1d3b,#171522);border-block:1px solid #8b8cfb33}
+main>section.wrap:nth-of-type(8){background:linear-gradient(135deg,#321b20,#171522);border-block:1px solid #ff777733}
+main>section.wrap:nth-of-type(9){background:linear-gradient(135deg,#172d3b,#171522);border-block:1px solid #48b8ff33}
+main>section.wrap:nth-of-type(10){background:linear-gradient(135deg,#302617,#171522);border-block:1px solid #ffc16c33}
+main>section.wrap:nth-of-type(11){background:linear-gradient(135deg,#172d27,#171522);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(12){background:linear-gradient(135deg,#2c1730,#171522);border-block:1px solid #df7bff33}
+main>section.wrap:nth-of-type(13){background:linear-gradient(135deg,#142b3d,#171522);border-block:1px solid #64c9ff33}
+main>section.wrap:nth-of-type(14){background:linear-gradient(135deg,#342019,#171522);border-block:1px solid #ff9b5433}
+main>section.wrap:nth-of-type(15){background:linear-gradient(135deg,#1d203c,#171522);border-block:1px solid #a78bfa33}
+main>section.wrap:nth-of-type(16){background:linear-gradient(135deg,#321b2a,#171522);border-block:1px solid #ff5da233}
+main>section.wrap:nth-of-type(17){background:linear-gradient(135deg,#12302f,#171522);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(18){background:linear-gradient(135deg,#302716,#171522);border-block:1px solid #ffc16c33}
+main>section.wrap:nth-of-type(19){background:linear-gradient(135deg,#172b43,#171522);border-block:1px solid #6ea8ff33}
+main>section.wrap:nth-of-type(20){background:linear-gradient(135deg,#301b32,#171522);border-block:1px solid #df7bff33}
+main>section.wrap:nth-of-type(21){background:linear-gradient(135deg,#152c36,#171522);border-block:1px solid #48d9ff33}
+main>section.wrap:nth-of-type(22){background:linear-gradient(135deg,#302018,#171522);border-block:1px solid #ff9b5433}
+main>section.wrap:nth-of-type(23){background:linear-gradient(135deg,#172f28,#171522);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(24){background:linear-gradient(135deg,#2a1b3a,#171522);border-block:1px solid #a78bfa33}
+main>section.wrap:nth-of-type(25){background:linear-gradient(135deg,#172a3c,#171522);border-block:1px solid #6ea8ff33}
+main>section.wrap:nth-of-type(26){background:linear-gradient(135deg,#30221d,#171522);border-block:1px solid #ffad5b33}
+main>section.wrap:nth-of-type(27){background:linear-gradient(135deg,#1c2934,#171522);border-block:1px solid #48d9ff33}
+main>section.wrap:nth-of-type(28){background:linear-gradient(135deg,#2c1c2d,#171522);border-block:1px solid #df7bff33}
+main>section.wrap:nth-of-type(29){background:linear-gradient(135deg,#1a3029,#171522);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(30){background:linear-gradient(135deg,#302718,#171522);border-block:1px solid #ffc16c33}
+main>section.wrap:nth-of-type(31){background:linear-gradient(135deg,#19283d,#171522);border-block:1px solid #6ea8ff33}
+main>section.wrap:nth-of-type(32){background:linear-gradient(135deg,#301c2c,#171522);border-block:1px solid #ff5da233}
+main>section.wrap:nth-of-type(33){background:linear-gradient(135deg,#172f35,#171522);border-block:1px solid #48d9ff33}
+main>section.wrap:nth-of-type(34){background:linear-gradient(135deg,#2d2419,#171522);border-block:1px solid #ffad5b33}
+main>section.wrap:nth-of-type(35){background:linear-gradient(135deg,#1b243b,#171522);border-block:1px solid #a78bfa33}
+main>section.wrap:nth-of-type(36){background:linear-gradient(135deg,#2b1c32,#171522);border-block:1px solid #df7bff33}
+main>section.wrap:nth-of-type(37){background:linear-gradient(135deg,#182e29,#171522);border-block:1px solid #55e6b133}
+main>section.wrap:nth-of-type(38){background:linear-gradient(135deg,#2d2117,#171522);border-block:1px solid #ffad5b33}
+main>section.wrap:nth-of-type(39){background:linear-gradient(135deg,#172c3d,#171522);border-block:1px solid #48d9ff33}
+main>section.wrap:nth-of-type(40){background:linear-gradient(135deg,#2d1c2c,#171522);border-block:1px solid #ff5da233}
+@media(max-width:700px){.age-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.age-tile{min-height:125px;padding:16px 8px}.counter-foot{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.age-tile{animation:ageBob 4s ease-in-out infinite}.age-tile:nth-child(2n){animation-delay:.7s}.age-tile:nth-child(3n){animation-delay:1.3s}.next-bday{background-size:220% 220%;animation:gradientMove 8s ease infinite}.age-tile strong{animation:numberPulse 2.8s ease-in-out infinite}}
+@keyframes ageBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes gradientMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes numberPulse{0%,100%{text-shadow:0 0 12px currentColor}50%{text-shadow:0 0 26px currentColor}}
+
 </style>
 </head>
 <body><div class="noise"></div>
@@ -105,11 +170,16 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
   <div class="num">🎂 DATE OF BIRTH • 22 DECEMBER 2007</div>
   <h3 style="font-size:clamp(28px,6vw,48px);color:#ffd43b;margin:18px 0">HAPPY 19TH BIRTHDAY, JUNU!</h3>
   <p>জন্মদিনের হিসাব এখন live চলছে। সময়ের সঙ্গে সঙ্গে বয়সের সেকেন্ডও বাড়বে!</p>
-  <div class="grid" style="margin-top:24px">
-   <div class="card"><div class="num">CURRENT AGE • LIVE</div><h3 id="ageYears">19 years</h3><p>বছর • মাস • দিন</p><h3 id="ageDays" class="yellow">6,940 days</h3><p>জন্ম থেকে মোট দিন</p><div class="num" style="margin-top:16px">TODAY'S TIME ELAPSED</div><h3 id="ageClock" class="yellow">00 দিন • 00 ঘণ্টা • 00 মিনিট • 00 সেকেন্ড</h3><p>সর্বশেষ জন্মদিন থেকে এখন পর্যন্ত</p></div>
-   <div class="card"><div class="num">LIFETIME COUNTER</div><h3 id="ageSeconds" class="yellow" style="font-size:clamp(22px,4vw,34px)">599,616,000</h3><p>আনুমানিক মোট সেকেন্ড<br>(জন্মতারিখের শুরু থেকে)</p></div>
-   <div class="card"><div class="num">NEXT BIRTHDAY COUNTDOWN</div><h3 id="nextBirthday" class="yellow">22 DEC 2027</h3><h3 id="birthdayCountdown">Loading…</h3><p>দিন • ঘণ্টা • মিনিট • সেকেন্ড বাকি</p></div>
+  <div class="age-grid" style="margin-top:26px">
+   <div class="age-tile"><small>YEAR • বছর</small><strong id="ageYear">19</strong><span>বছর</span></div>
+   <div class="age-tile"><small>MONTH • মাস</small><strong id="ageMonth">0</strong><span>মাস</span></div>
+   <div class="age-tile"><small>DAY • দিন</small><strong id="ageDay">0</strong><span>দিন</span></div>
+   <div class="age-tile"><small>HOUR • ঘণ্টা</small><strong id="ageHour">00</strong><span>ঘণ্টা</span></div>
+   <div class="age-tile"><small>MINUTE • মিনিট</small><strong id="ageMinute">00</strong><span>মিনিট</span></div>
+   <div class="age-tile"><small>SECOND • সেকেন্ড</small><strong id="ageSecond">00</strong><span>সেকেন্ড</span></div>
   </div>
+  <div class="counter-foot"><div><b id="ageDays">0 দিন</b><span>জন্ম থেকে মোট দিন</span></div><div><b id="ageSeconds">0</b><span>জন্ম থেকে মোট সেকেন্ড</span></div></div>
+  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><strong id="birthdayCountdown">Loading…</strong><p>দিন • ঘণ্টা • মিনিট • সেকেন্ড বাকি</p></div>
   <p id="birthdayStatus" class="yellow" style="margin-top:18px;font-weight:900">LIVE BIRTHDAY SYSTEM ONLINE ⚡</p>
  </div>
 </section>
@@ -260,34 +330,27 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
 });
 
-/* JUNU birthday live counters — date-based estimate, Bangladesh time */
+/* JUNU live calendar age: years, months, days, hours, minutes, seconds */
 function updateJunuBirthday(){
  const now=new Date();
  const dob=new Date('2007-12-22T00:00:00+06:00');
- const elapsed=Math.max(0,now.getTime()-dob.getTime());
- const totalDays=Math.floor(elapsed/86400000);
- const totalSeconds=Math.floor(elapsed/1000);
- let years=now.getFullYear()-2007;
- const thisYearBirthday=new Date(now.getFullYear(),11,22);
- if(now<thisYearBirthday) years--;
- const lastBirthday=new Date(2007+years,11,22);
- let months=now.getMonth()-lastBirthday.getMonth();
- let dayPart=now.getDate()-lastBirthday.getDate();
- if(dayPart<0){months--;dayPart+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
- if(months<0) months+=12;
- const next=new Date(now.getFullYear(),11,22);
- if(now>=next) next.setFullYear(next.getFullYear()+1);
- const diff=Math.max(0,next-now);
- const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
- const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
- set('ageYears',years+' বছর • '+months+' মাস • '+dayPart+' দিন');
- set('ageDays',totalDays.toLocaleString('en-US')+' দিন');
- const sinceLast=now-lastBirthday;
- const ed=Math.floor(sinceLast/86400000), eh=Math.floor(sinceLast%86400000/3600000), em=Math.floor(sinceLast%3600000/60000), es=Math.floor(sinceLast%60000/1000);
- set('ageClock',ed+' দিন • '+eh+' ঘণ্টা • '+em+' মিনিট • '+es+' সেকেন্ড');
- set('ageSeconds',totalSeconds.toLocaleString('en-US'));
- set('nextBirthday','22 DEC '+next.getFullYear());
- set('birthdayCountdown',d+'d '+h+'h '+m+'m '+s+'s');
+ let cursor=new Date(dob);
+ let years=0,months=0;
+ while(true){const next=new Date(cursor);next.setFullYear(next.getFullYear()+1);if(next<=now){cursor=next;years++;}else break;}
+ while(true){const next=new Date(cursor);next.setMonth(next.getMonth()+1);if(next<=now){cursor=next;months++;}else break;}
+ let remainder=Math.max(0,now-cursor);
+ const days=Math.floor(remainder/86400000);remainder%=86400000;
+ const hours=Math.floor(remainder/3600000);remainder%=3600000;
+ const minutes=Math.floor(remainder/60000);remainder%=60000;
+ const seconds=Math.floor(remainder/1000);
+ const elapsed=Math.max(0,now-dob);
+ const totalDays=Math.floor(elapsed/86400000),totalSeconds=Math.floor(elapsed/1000);
+ const next=new Date(now.getFullYear(),11,22);if(now>=next)next.setFullYear(next.getFullYear()+1);
+ const diff=Math.max(0,next-now),d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+ set('ageYear',years);set('ageMonth',months);set('ageDay',days);set('ageHour',String(hours).padStart(2,'0'));set('ageMinute',String(minutes).padStart(2,'0'));set('ageSecond',String(seconds).padStart(2,'0'));
+ set('ageDays',totalDays.toLocaleString('en-US')+' দিন');set('ageSeconds',totalSeconds.toLocaleString('en-US'));
+ set('nextBirthday','22 DEC '+next.getFullYear());set('birthdayCountdown',d+' দিন • '+h+' ঘণ্টা • '+m+' মিনিট • '+s+' সেকেন্ড');
  set('birthdayStatus',now.getMonth()===11&&now.getDate()===22?'🎉 TODAY IS JUNU DAY! HAPPY BIRTHDAY!':'LIVE BIRTHDAY SYSTEM ONLINE ⚡');
 }
 updateJunuBirthday();setInterval(updateJunuBirthday,1000);
