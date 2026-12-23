@@ -110,7 +110,13 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
 .counter-foot>div{padding:17px;border-radius:14px;background:#161b2b;border:1px solid #526a9b66}
 .counter-foot b,.counter-foot span{display:block}.counter-foot b{color:#8bc6ff;font-size:clamp(19px,3vw,27px);font-variant-numeric:tabular-nums}.counter-foot span{color:#aaa;font-size:12px;margin-top:5px}
 .next-bday{margin-top:14px;padding:23px;border-radius:17px;text-align:center;background:linear-gradient(120deg,#40204b,#172b4a,#123b3c);border:1px solid #c084fc66}
-.next-bday h3{font-size:26px;margin:10px;color:#fff}.next-bday strong{font-size:clamp(24px,5vw,40px);color:#ffd5f0;font-variant-numeric:tabular-nums}.next-bday p{margin:8px 0 0;color:#c9c3d7}
+.next-bday h3{font-size:26px;margin:10px;color:#fff}.next-bday strong{font-size:clamp(24px,5vw,40px);color:#ffd5f0;font-variant-numeric:tabular-nums}.next-bday p{margin:12px 0 0;color:#c9c3d7}
+.countdown-calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:650px}
+.count-box{padding:17px 8px 14px;border-radius:13px;background:linear-gradient(160deg,#ffffff16,#090d1d66);border:1px solid #ffffff25;box-shadow:inset 0 1px 0 #ffffff18,0 8px 20px #0003}
+.count-box strong{display:block;font-size:clamp(25px,5vw,42px);line-height:1.15;color:#fff;font-weight:950;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #0008}
+.count-box span{display:block;margin-top:8px;font-size:9px;letter-spacing:1.3px;font-weight:900;color:#d8d1ff}
+.count-box:nth-child(1){border-color:#ff8bc066}.count-box:nth-child(2){border-color:#62e6ff66}.count-box:nth-child(3){border-color:#65efbd66}.count-box:nth-child(4){border-color:#ffc16c66}
+@media(max-width:420px){.countdown-calendar{gap:6px}.count-box{padding:14px 4px 12px}.count-box span{font-size:8px;letter-spacing:.8px}}
 main>section.wrap:nth-of-type(2){background:linear-gradient(135deg,#17152d,#101b2c);border-block:1px solid #6f65c433}
 main>section.wrap:nth-of-type(3){background:linear-gradient(135deg,#2c172b,#171522);border-block:1px solid #d65caa33}
 main>section.wrap:nth-of-type(4){background:linear-gradient(135deg,#102d31,#121a27);border-block:1px solid #48d9ff33}
@@ -412,7 +418,7 @@ body *,body *::before,body *::after{animation:none!important;transition:none!imp
    <div class="age-tile"><small>06 • SECOND</small><strong id="ageSecond">00</strong><span>Seconds</span></div>
   </div>
   <div class="counter-foot"><div><b id="ageDays">0 days</b><span>Total days since birth</span></div><div><b id="ageSeconds">0</b><span>Total seconds since birth</span></div></div>
-  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><strong id="birthdayCountdown">Loading…</strong><p>Days • Hours • Minutes • Seconds remaining</p></div>
+  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><div class="countdown-calendar"><div class="count-box"><strong id="countDays">000</strong><span>DAYS</span></div><div class="count-box"><strong id="countHours">00</strong><span>HOURS</span></div><div class="count-box"><strong id="countMinutes">00</strong><span>MINUTES</span></div><div class="count-box"><strong id="countSeconds">00</strong><span>SECONDS</span></div></div><p>Counting down to Junu's next birthday · 22 December</p></div>
   <p id="birthdayStatus" class="yellow" style="margin-top:18px;font-weight:900">LIVE BIRTHDAY SYSTEM ONLINE ⚡</p>
  </div>
 </section>
@@ -435,7 +441,7 @@ body *,body *::before,body *::after{animation:none!important;transition:none!imp
 </section>
 <section class="wrap">
  <div class="eyebrow">BIRTHDAY WISH GENERATOR</div><h2 class="heading">Generate a <span class="yellow">wish.</span></h2>
- <div class="surprise"><div style="font-size:48px">🎁</div><p id="wishText" style="font-size:18px;line-height:1.7">একটা birthday wish তৈরি করো—Junu edition!</p><button class="btn" onclick="generateWish()">GENERATE WISH ✨</button></div>
+ <div class="surprise"><div style="font-size:48px">🎁</div><p id="wishText" style="font-size:18px;line-height:1.7">Happy Birthday, Junu! 🎉 Wishing you a year full of big wins, good health, great memories and endless reasons to laugh. Keep chasing your goals, keep being your wonderfully over-smart self, and may your next level be your best one yet. Enjoy your day, bro! 💙</p><button class="btn" onclick="generateWish()">GENERATE WISH ✨</button></div>
 </section></div>
  </div>
 
@@ -588,7 +594,7 @@ function updateJunuBirthday(){
  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
  set('ageYear',years);set('ageMonth',months);set('ageDay',days);set('ageHour',String(hours).padStart(2,'0'));set('ageMinute',String(minutes).padStart(2,'0'));set('ageSecond',String(seconds).padStart(2,'0'));
  set('ageDays',totalDays.toLocaleString('en-US')+' days');set('ageSeconds',totalSeconds.toLocaleString('en-US'));
- set('nextBirthday','22 DEC '+next.getFullYear());set('birthdayCountdown',d+' Days • '+h+' Hours • '+m+' Minutes • '+s+' Seconds');
+ set('nextBirthday','22 DEC '+next.getFullYear());set('countDays',String(d).padStart(3,'0'));set('countHours',String(h).padStart(2,'0'));set('countMinutes',String(m).padStart(2,'0'));set('countSeconds',String(s).padStart(2,'0'));
  set('birthdayStatus',now.getMonth()===11&&now.getDate()===22?'🎉 TODAY IS JUNU DAY! HAPPY BIRTHDAY!':'LIVE BIRTHDAY SYSTEM ONLINE ⚡');
 }
 updateJunuBirthday();setInterval(updateJunuBirthday,1000);
