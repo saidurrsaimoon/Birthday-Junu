@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4efe5"><title>Junu World — Birthday Edition</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d2a"><title>Junu World — Birthday Edition</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap');
 :root{--paper:#f4efe5;--ink:#17191d;--blue:#2458ed;--coral:#ff684d;--lime:#d5f05a;--lav:#c8b8ff;--line:#d8d1c5;--mono:'DM Mono',monospace;--display:'Space Grotesk',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}
@@ -56,6 +56,113 @@ nav a:hover{transform:translateY(-2px)}
 @media(max-width:760px){.party-stage{padding:30px 18px}.party-lights{letter-spacing:5px}#party h2{font-size:clamp(62px,16vw,100px)}}
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 7vw}.art{min-height:260px}.disc{width:245px}.cake{font-size:115px}.head{display:block}.intro{margin-top:15px}.profile{grid-template-columns:1fr;gap:35px}.photo{max-width:330px;margin:auto}.birthgrid,.arcgrid,.friendgrid,.archivegrid{grid-template-columns:1fr}.roasts,.extras{grid-template-columns:1fr 1fr}.section{padding:65px 18px}footer{display:block}footer small{display:block;margin-top:12px}}@media(max-width:460px){header{height:58px;padding:0 14px}.meta{display:none}nav{top:58px;padding:9px}.hero h1{font-size:19vw}.art{min-height:225px}.disc{width:205px}.cake{font-size:100px}.roasts,.extras{grid-template-columns:1fr}.wish{display:block}.wish button{margin-top:10px}.age .unit b{font-size:29px}#musicDock{right:9px;bottom:calc(9px + env(safe-area-inset-bottom))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* FULL BIRTHDAY PARTY THEME — replaces the editorial/portfolio look */
+:root{--paper:#100d2a;--ink:#fff8ff;--blue:#8b5cf6;--coral:#ff4f9a;--lime:#ffe36e;--lav:#25184b;--line:#594879}
+html{background:#100d2a}
+body{background:#100d2a;color:#fff8ff}
+header{background:#100d2aeF;border-bottom:1px solid #594879}
+.brand{color:#fff}.brand b{color:#ff70b7}
+.meta{color:#c6b9e8}
+.cta{background:linear-gradient(100deg,#ff4f9a,#8b5cf6);color:white;border-radius:999px;box-shadow:0 0 22px #ff4f9a55}
+nav{background:#171137;border-bottom:1px solid #594879}
+nav a{border:1px solid #594879;color:#f5eaff;border-radius:999px}
+nav a:hover{background:#ff4f9a;color:white;border-color:#ff4f9a}
+.hero{min-height:720px;grid-template-columns:1fr;justify-items:center;text-align:center;padding:80px 7vw 70px;background:radial-gradient(ellipse at 50% 35%,#5b2c8f 0,#211342 42%,#100d2a 76%);isolation:isolate}
+.hero:before{content:'🎈';position:absolute;left:7%;top:14%;font-size:clamp(45px,8vw,95px);animation:balloonUp 5s ease-in-out infinite}
+.hero:after{content:'🎈';right:7%;left:auto;bottom:12%;top:auto;font:normal clamp(45px,8vw,95px)/1 sans-serif;color:transparent;animation:balloonUp 6s ease-in-out infinite reverse}
+@keyframes balloonUp{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+.hero-copy{max-width:850px}
+.kicker,.no{color:#ffd96e}
+h1{font-size:clamp(70px,13vw,160px);letter-spacing:-.09em;text-shadow:0 8px 0 #3a175e,0 0 42px #ff4f9a66}
+h1 span{background:linear-gradient(90deg,#ffe36e,#ff77b7,#bca5ff);background-clip:text;color:transparent}
+.hero p{color:#e8dcff;margin:0 auto;max-width:600px}
+.hero .btn{border-radius:999px;background:linear-gradient(100deg,#ff4f9a,#8b5cf6);border:0;box-shadow:0 8px 25px #ff4f9a44}
+.hero .btn.alt{background:transparent;border:1px solid #e8caff;color:white;box-shadow:none}
+.art{min-height:300px;width:100%;margin-top:8px}
+.disc{width:min(70vw,330px);background:radial-gradient(circle,#ff8ec7 0,#a23bc2 50%,#552b9b 100%);box-shadow:0 0 0 12px #ffffff0d,0 0 0 24px #ffffff08,0 0 70px #ff4f9a88;transform:none;animation:cakeParty 3s ease-in-out infinite}
+@keyframes cakeParty{50%{transform:translateY(-10px) rotate(3deg) scale(1.03)}}
+.disc:before,.disc:after{border-color:#ffe9ff88}
+.cake{filter:drop-shadow(0 12px 16px #3a175e)}
+.sticker{background:#ffe36e;color:#26133f;border-radius:999px;font-weight:bold}
+.sticker.two{background:#ff4f9a;color:white}
+.ticker{background:linear-gradient(90deg,#ff4f9a,#8b5cf6,#ff4f9a);color:white;border:0;font-weight:bold}
+.section{background:#171137;color:#fff8ff}
+.head h2{color:#fff}
+.head h2 em{color:#ff77b7}
+.intro{color:#d2c5ec}
+#birthday{background:radial-gradient(ellipse at top right,#3d206d,#171137 65%)}
+.birth{background:linear-gradient(145deg,#ff4f9a,#9b3cba);border:1px solid #ffffff30;border-radius:18px;box-shadow:0 18px 45px #05001466}
+.birth.dark{background:linear-gradient(145deg,#39216a,#171137);border:1px solid #8e69bd;border-radius:18px}
+.birth h3{color:#fff}
+.unit{border-color:#ffffff55}
+.wish{background:#2b1b4b;color:white;border:1px solid #7655a0;border-radius:14px}
+.smallbtn{background:#ffe36e;color:#27143e;border-radius:999px;font-weight:bold}
+#profile{background:linear-gradient(145deg,#21143f,#35184e)}
+.photo{background:linear-gradient(135deg,#ff4f9a,#ffe36e);border-radius:18px;box-shadow:0 0 35px #ff4f9a44;transform:rotate(-2deg)}
+.photo small{color:#fff}
+.profile h3 span{color:#ff77b7}
+.profile p{color:#e1d5f2}
+.fact{background:#2d1d4c;color:#fff;border-left:3px solid #ff77b7;border-radius:8px}
+.fact small{color:#cbbbe4}
+#roast{background:radial-gradient(ellipse at 50% 0,#3b1d61,#100d2a 72%);color:white}
+.darkhead .no{color:#ffe36e}.darkhead h2 em{color:#ff77b7}.darkhead .intro{color:#d2c5ec}
+.roast{border:1px solid #78549b;border-radius:16px;background:linear-gradient(145deg,#322052,#21143f);box-shadow:0 15px 35px #05001455}
+.roast:nth-child(2){background:linear-gradient(145deg,#ff70a9,#d83d8d);color:#2c1035}
+.roast:nth-child(3){background:linear-gradient(145deg,#ffe36e,#ffad67);color:#2c1035}
+.scanner{background:#1a1234;border:1px solid #795aa5;border-radius:14px}
+.scanner p{color:#d2c5ec}.scanout{background:#100d2a;color:#ffe36e;border-radius:8px}
+#arcade{background:linear-gradient(145deg,#39206a,#171137)}
+#arcade .no{color:#ffe36e}#arcade h2 em{color:#ff77b7}
+.arc{background:linear-gradient(145deg,#3b2862,#241744);color:white;border:1px solid #795aa5;border-radius:16px}
+.arc.blue{background:linear-gradient(145deg,#8b3fbd,#432477);color:white}
+.arc p{color:#e6d9f6}
+.tap{background:linear-gradient(145deg,#ffe36e,#ff9a78);box-shadow:0 0 0 7px #ffffff16,0 10px 25px #0006}
+#friendship{background:linear-gradient(145deg,#171137,#241744)}
+.panel{background:#2b1b4b;border:1px solid #684a8d;border-radius:16px}
+.moment{border-color:#ff77b7}.moment b{color:#ffe36e}.moment p{color:#e1d5f2}
+.quote{background:linear-gradient(145deg,#ff4f9a,#8b5cf6);color:white;border-radius:16px}
+.contacts{background:#0d0920;border:1px solid #594879;border-radius:16px}
+.contacts a{color:#ffe7fa}
+#archive{background:linear-gradient(145deg,#2b1a50,#171137)}
+.archive{background:#2b1b4b;color:white;border:1px solid #7655a0;border-radius:16px}
+.archive h3{color:#ffe36e}.qa{border-color:#654b83}.qa button{color:white}.qa p{color:#e1d5f2}
+#archive .archive>div[style]{border-color:#ff77b7!important}
+#archive .archive .kicker{color:#ffe36e}
+#extras{background:radial-gradient(ellipse at 50% 0,#4a236d,#1a1234 75%)}
+.extra,.extra:nth-child(2),.extra:nth-child(3){background:linear-gradient(145deg,#342052,#24163e);color:white;border:1px solid #7655a0;border-radius:16px;box-shadow:0 15px 35px #05001455}
+.extra:nth-child(2){background:linear-gradient(145deg,#54245d,#2b1948)}
+.extra:nth-child(3){background:linear-gradient(145deg,#49316d,#25183f)}
+.extra h3{color:#ffe36e}.extra p{color:#e1d5f2}
+.extra button{background:#ff4f9a;color:white;border-radius:999px}
+.envelope{background:linear-gradient(100deg,#ff4f9a,#8b5cf6)!important}
+.letter{background:#fff4fa;color:#29153e;border-radius:10px}.letter p{color:#493454}
+footer{background:#0b081b;border-top:1px solid #594879}
+footer small{color:#c9bce1}
+#musicDock{background:#ffe36e;color:#24133b;border:2px solid #fff1b0;box-shadow:0 0 25px #ffe36e66;border-radius:999px}
+#musicDock button{background:linear-gradient(145deg,#ff4f9a,#8b5cf6)}
+#loader{background:radial-gradient(circle at 50% 40%,#7737a5,#21113e 70%);color:white}
+#loader .bar{background:#ffffff33}#loader .bar i{background:#ffe36e}
+#party{background:radial-gradient(circle at 50% 15%,#66329b,#21113e 58%,#090718);color:white}
+#party:before,#party:after{opacity:.45}
+.party-stage{border:1px solid #ffffff55;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 30px 100px #0009}
+#party button{background:linear-gradient(100deg,#ffe36e,#ffad68);color:#27143e;border:0;border-radius:999px}
+.confetti{z-index:700}
+@media(max-width:760px){
+ .hero{min-height:650px;padding:65px 6vw 50px}
+ .hero:before{left:2%;top:9%}.hero:after{right:2%;bottom:8%}
+ .art{min-height:245px}.disc{width:220px}
+ .section{padding:65px 18px}
+ .roasts,.extras{grid-template-columns:1fr 1fr}
+}
+@media(max-width:460px){
+ .hero h1{font-size:19vw}.hero p{font-size:13px}
+ .art{min-height:215px}.disc{width:190px}
+ .roasts,.extras{grid-template-columns:1fr}
+ .section{padding:58px 15px}
+}
+@media(prefers-reduced-motion:reduce){.disc,.hero:before,.hero:after{animation:none!important}}
+
 </style></head><body>
 <div id="loader"><div class="loadinner"><b>JUNU<br>WORLD.</b><small>PREPARING THE BIRTHDAY EDITION</small><div class="bar"><i></i></div><button class="btn alt" onclick="hideLoader()">SKIP INTRO</button></div></div>
 <header><div class="brand">JUNU<b>•</b>WORLD</div><div class="meta">ISSUE 22 / BIRTHDAY EDITION</div><button class="cta" onclick="openParty()">OPEN THE PARTY ↗</button></header>
