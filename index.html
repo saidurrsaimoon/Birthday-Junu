@@ -426,6 +426,13 @@ header:after,.hero:before{display:none!important;animation:none!important}
 @media(max-width:520px){.feature-zone{padding:34px 16px}.feature-panel{border-radius:16px}.candle-stage{min-height:155px}.cake-art{font-size:72px}}
 @media(prefers-reduced-motion:reduce){#premiumLoader,.loader-track i,.letter-paper.open{animation:none!important;transition:none!important}}
 
+
+/* Always-visible corner music player */
+#floatingMusic{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9998;display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ffffff35;border-radius:999px;background:linear-gradient(135deg,#28134fef,#102d58f2);color:#fff;box-shadow:0 8px 28px #0008;backdrop-filter:blur(12px);font:700 12px/1.2 system-ui;letter-spacing:.04em}
+#floatingMusic button{border:0;border-radius:50%;width:34px;height:34px;background:linear-gradient(135deg,#ffd76a,#ff8eb8);color:#251238;font-size:15px;font-weight:900;cursor:pointer}
+#floatingMusic span{white-space:nowrap}
+@media(max-width:520px){#floatingMusic{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px 10px}#floatingMusic button{width:32px;height:32px}}
+
 </style>
 </head>
 <body>
@@ -708,7 +715,30 @@ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){if(status)status
 partyAudio=new AC();if(partyAudio.state==='suspended')partyAudio.resume();partyStep=0;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
 const playNote=()=>{if(!partyAudio)return;const osc=partyAudio.createOscillator(),gain=partyAudio.createGain();osc.type='sine';osc.frequency.value=notes[partyStep%notes.length];gain.gain.setValueAtTime(.0001,partyAudio.currentTime);gain.gain.exponentialRampToValueAtTime(.075,partyAudio.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,partyAudio.currentTime+.23);osc.connect(gain);gain.connect(partyAudio.destination);osc.start();osc.stop(partyAudio.currentTime+.24);partyStep++;};playNote();partyTimer=setInterval(playNote,260);if(btn)btn.textContent='Ⅱ STOP CELEBRATION TUNE';if(status)status.textContent='Playing original birthday notes 🎶';}
 
+
+/* Floating MP3 player. Add the supplied track at assets/music/birthday-song.mp3 */
+async function toggleBirthdayMp3(){
+ const audio=document.getElementById('birthdayMp3'),btn=document.getElementById('floatingMusicBtn'),label=document.getElementById('floatingMusicLabel');
+ if(!audio||!btn||!label)return;
+ if(!audio.paused){audio.pause();btn.textContent='▶';label.textContent='BIRTHDAY MUSIC';return;}
+ try{await audio.play();btn.textContent='Ⅱ';label.textContent='NOW PLAYING';}
+ catch(e){btn.textContent='▶';label.textContent='ADD YOUR MP3';}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const audio=document.getElementById('birthdayMp3'),btn=document.getElementById('floatingMusicBtn'),label=document.getElementById('floatingMusicLabel');
+ if(audio){audio.addEventListener('ended',()=>{btn.textContent='▶';label.textContent='BIRTHDAY MUSIC';});audio.addEventListener('pause',()=>{if(audio.currentTime>0){btn.textContent='▶';label.textContent='BIRTHDAY MUSIC';}});}
+});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.world-modal.open').forEach(x=>x.classList.remove('open'));});
  
 
-</script></body></html>
+</script>
+<audio id="birthdayMp3" preload="none" loop>
+  <source src="assets/music/birthday-song.mp3" type="audio/mpeg">
+</audio>
+<div id="floatingMusic" aria-label="Birthday music player">
+  <button id="floatingMusicBtn" type="button" onclick="toggleBirthdayMp3()" aria-label="Play or pause birthday music">▶</button>
+  <span id="floatingMusicLabel">BIRTHDAY MUSIC</span>
+</div>
+
+</body></html>
