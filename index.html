@@ -133,6 +133,9 @@ body{background:radial-gradient(ellipse at 50% 0%,#63416d 0%,#2a1b3b 42%,#160e22
 .hero:after{pointer-events:none}
 .hero .float-emoji{z-index:2}
 @media(max-width:600px){.hero{min-height:700px}.cake-wrap{height:225px}.bigcake{transform:scale(.88)!important}.cake-wrap:before{width:245px}}
+
+/* VISIBILITY SAFETY: content must remain readable even if animations fail */
+.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header><div class="logo">JUNU <span>♥</span> BIRTHDAY</div><div class="topnote">22 DECEMBER • THE BIG DAY</div><button class="pill" onclick="openParty()">PARTY TIME 🎉</button></header>
@@ -170,7 +173,7 @@ function closeFinale(){document.getElementById('finale').classList.remove('show'
 function startFireworks(){const cv=document.getElementById('fireworks'),d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';fwCtx=cv.getContext('2d');fwCtx.setTransform(d,0,0,d,0,0);function frame(){if(!document.getElementById('finale').classList.contains('show'))return;fwCtx.fillStyle='rgba(20,12,32,.2)';fwCtx.fillRect(0,0,innerWidth,innerHeight);if(Math.random()<.06)burst(Math.random()*innerWidth,Math.random()*innerHeight*.58);fwParticles=fwParticles.filter(p=>p.life>0);for(const p of fwParticles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;fwCtx.globalAlpha=Math.max(0,p.life/55);fwCtx.fillStyle=p.color;fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fwCtx.fill()}fwCtx.globalAlpha=1;fwRaf=requestAnimationFrame(frame)}frame()}
 function burst(x,y){const cs=['#ff82ad','#ffd77a','#c5a6ff','#a6e6cb','#fff6f3'];for(let i=0;i<42;i++){const a=Math.PI*2*i/42,s=1+Math.random()*3;fwParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:30+Math.random()*25,color:cs[Math.floor(Math.random()*cs.length)],size:1+Math.random()*2})}}
 function finaleBlast(){for(let i=0;i<7;i++)setTimeout(()=>burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.12+Math.random()*.48)),i*180);confetti(90)}
-\nsetTimeout(()=>{confetti(80);balloons(7)},1200);
+setTimeout(()=>{confetti(80);balloons(7)},1200);
 
 /* Lightweight pointer-based depth: restrained on phones for smooth performance. */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
