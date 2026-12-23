@@ -109,6 +109,30 @@ body{background:radial-gradient(ellipse at 50% 0%,#63416d 0%,#2a1b3b 42%,#160e22
 #fireworks{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:600px){.party-card:hover,.extra:hover,.roast-card:hover{transform:none}.photo-frame{transform:rotate(-1deg)}.finale-content{backdrop-filter:blur(10px)}}
 @media(prefers-reduced-motion:reduce){.finale-content{animation:none}}
+
+/* FIX: visible 3D stage, no pointless bouncing */
+.cake-wrap{animation:none!important;transform:none!important;width:min(340px,90vw);height:255px;margin:28px auto 0;display:grid;place-items:center;perspective:1000px;position:relative}
+.cake-wrap:before{content:"";position:absolute;bottom:18px;left:50%;width:290px;height:48px;transform:translateX(-50%) rotateX(68deg);border-radius:50%;background:radial-gradient(ellipse,#080411aa 0%,#08041155 48%,transparent 72%);filter:blur(7px)}
+.bigcake{width:210px;height:145px;position:relative;font-size:0!important;animation:none!important;filter:drop-shadow(0 22px 15px #08041199);transform:none!important}
+.bigcake:before{content:"";position:absolute;left:16px;top:45px;width:178px;height:86px;border-radius:14px 14px 25px 25px;background:linear-gradient(90deg,#8e315f 0%,#c94f85 13%,#ffb6d0 42%,#e978a8 72%,#8e315f 100%);box-shadow:inset 0 8px 10px #ffe5ed99,inset 0 -14px 0 #f4d59c,0 9px 0 #9c3b6c,0 18px 0 #68294f,0 27px 22px #08041188}
+.bigcake:after{content:"";position:absolute;left:16px;top:24px;width:178px;height:48px;border-radius:50%;background:radial-gradient(ellipse at 34% 25%,#fffdf0 0%,#ffe7d5 38%,#ffb4cd 68%,#c64f85 100%);box-shadow:0 7px 0 #a84375,0 12px 16px #08041166,inset 0 4px 9px #fff}
+.cake-wrap:after{content:"";position:absolute;top:25px;left:0;right:0;height:62px;text-align:center;font-size:0;pointer-events:none;background:
+ radial-gradient(ellipse 7px 15px at 43% 47%,#fff0a6 0 40%,#ff9e35 65%,transparent 72%),
+ radial-gradient(ellipse 7px 15px at 50% 28%,#fff0a6 0 40%,#ff9e35 65%,transparent 72%),
+ radial-gradient(ellipse 7px 15px at 57% 47%,#fff0a6 0 40%,#ff9e35 65%,transparent 72%),
+ linear-gradient(#fff2d7,#fff2d7) 42% 100%/5px 30px no-repeat,
+ linear-gradient(#fff2d7,#fff2d7) 50% 76%/5px 38px no-repeat,
+ linear-gradient(#fff2d7,#fff2d7) 58% 100%/5px 30px no-repeat;
+ filter:drop-shadow(0 0 7px #ffb13b)}
+/* Make the room decoration visible at every screen size */
+.room-lights{top:8px;height:72px;opacity:1;border-top:3px solid #ffe5a0}
+.room-lights:after{content:"";height:22px;background:radial-gradient(circle,#fff2b8 0 3px,transparent 4px) 0 0/38px 22px repeat-x;top:15px;filter:drop-shadow(0 0 7px #ffd77a)}
+.room-balloons span{font-size:clamp(38px,7vw,68px);filter:drop-shadow(9px 16px 9px #080411aa)}
+.hero{min-height:720px}
+.hero-inner{z-index:3}
+.hero:after{pointer-events:none}
+.hero .float-emoji{z-index:2}
+@media(max-width:600px){.hero{min-height:700px}.cake-wrap{height:225px}.bigcake{transform:scale(.88)!important}.cake-wrap:before{width:245px}}
 </style></head><body>
 <div id="sky" aria-hidden="true"></div>
 <header><div class="logo">JUNU <span>♥</span> BIRTHDAY</div><div class="topnote">22 DECEMBER • THE BIG DAY</div><button class="pill" onclick="openParty()">PARTY TIME 🎉</button></header>
