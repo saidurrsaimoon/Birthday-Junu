@@ -249,4 +249,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 .room-balloons span,.float-emoji:not(.real-balloon):not(.real-gift):not(.real-spark){display:none!important}
 @media(max-width:600px){.real-balloon{width:27px;height:37px}.cake-candles{top:7px}}
 @media(prefers-reduced-motion:reduce){.bigcake,.real-balloon,.party-icon,.cake-candles i:before{animation:none!important}}
+
+/* Keep generated party balloons in the viewport while floating */
+.balloon.real-balloon{position:fixed;left:var(--left);bottom:-140px;z-index:3;pointer-events:none;animation:riseReal var(--duration) linear forwards}
 </style>
