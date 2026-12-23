@@ -406,9 +406,31 @@ header:after,.hero:before{display:none!important;animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){.party-particle,.real-balloon,.firework-burst{animation:none!important;display:none!important}}
 
+
+/* NEW BIRTHDAY FEATURES — lightweight, mobile-first */
+#premiumLoader{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 40%,#30245b,#090a14 65%);display:grid;place-items:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+#premiumLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{text-align:center;width:min(100%,360px)}.loader-logo{font-size:clamp(28px,8vw,42px);font-weight:1000;letter-spacing:-2px;color:#ffe27a}.loader-sub{color:#c5c2d7;font-size:11px;letter-spacing:3px;margin:12px 0 25px}.loader-track{height:5px;border-radius:9px;background:#ffffff20;overflow:hidden}.loader-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#ff79b5,#ffd43b);animation:loaderFill 1.15s ease forwards}.loader-skip{margin-top:22px;background:transparent;border:1px solid #ffffff50;color:#fff;border-radius:30px;padding:9px 18px;font-size:11px}
+@keyframes loaderFill{to{width:100%}}
+.feature-zone{max-width:1080px;margin:0 auto;padding:50px 22px}
+.feature-panel{background:linear-gradient(140deg,#211b39,#171522);border:1px solid #8b72ef66;border-radius:22px;padding:clamp(20px,4vw,36px);margin:22px 0;overflow:hidden}
+.feature-title{font-size:clamp(25px,5vw,40px);margin:8px 0 14px;letter-spacing:-1.5px}
+.feature-copy{color:#c2bfd0;line-height:1.7;font-size:14px}
+.candle-stage{margin:22px auto 18px;max-width:460px;min-height:175px;border-radius:18px;background:linear-gradient(160deg,#34234c,#1a1830);display:grid;place-items:center;position:relative;border:1px solid #a78bfa55}
+.cake-art{font-size:86px;filter:drop-shadow(0 12px 16px #0008)}.candle-flames{position:absolute;top:22px;font-size:24px;letter-spacing:12px;transition:opacity .35s,transform .35s}.candle-flames.out{opacity:0;transform:translateY(-18px) scale(.5)}
+.feature-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.feature-btn{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(100deg,#ffd43b,#ff9b54);color:#17120a;font-weight:900;cursor:pointer}
+.feature-btn.alt{background:#29233f;color:#fff;border:1px solid #8b72ef88}
+.envelope-wrap{display:grid;place-items:center;padding:18px 0}.envelope{width:min(100%,330px);min-height:180px;border:1px solid #ff8fc277;border-radius:14px;background:linear-gradient(145deg,#542747,#271c3e);display:grid;place-items:center;position:relative;cursor:pointer;box-shadow:0 15px 35px #0005;transition:transform .25s}.envelope:hover{transform:translateY(-4px)}.envelope .seal{font-size:48px}.envelope small{color:#ffe0f1;letter-spacing:2px;font-weight:900}.letter-paper{display:none;max-width:600px;margin:12px auto 0;padding:24px;border-radius:14px;background:#fff3d8;color:#30233a;line-height:1.8;box-shadow:0 14px 35px #0005}.letter-paper.open{display:block;animation:pop .45s ease}
+.guestbook-form{display:grid;gap:10px;max-width:650px;margin:20px auto}.guestbook-form input,.guestbook-form textarea{width:100%;border:1px solid #ffffff30;border-radius:10px;background:#111827;color:#fff;padding:13px;font:inherit}.guestbook-form textarea{min-height:90px;resize:vertical}.guestbook-list{display:grid;gap:10px;margin-top:20px}.guest-entry{padding:14px 16px;border-radius:12px;background:#151c2a;border:1px solid #48d9ff44}.guest-entry b{color:#8be5ff}.guest-entry p{margin:7px 0 0;color:#e3e5ee;line-height:1.6;overflow-wrap:anywhere}.guest-empty{color:#aaa;font-size:13px;text-align:center}
+@media(max-width:520px){.feature-zone{padding:34px 16px}.feature-panel{border-radius:16px}.candle-stage{min-height:155px}.cake-art{font-size:72px}}
+@media(prefers-reduced-motion:reduce){#premiumLoader,.loader-track i,.letter-paper.open{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<div id="premiumLoader" role="status" aria-label="Loading birthday world"><div class="loader-inner"><div style="font-size:45px">🎂✨</div><div class="loader-logo">JUNU WORLD</div><div class="loader-sub">PREPARING THE BIRTHDAY EXPERIENCE</div><div class="loader-track"><i></i></div><button class="loader-skip" onclick="hidePremiumLoader()">SKIP INTRO</button></div></div>
+
 <div class="world-floaters" aria-hidden="true"><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i></div>
 <div id="worldIntro"><div class="intro-card"><div class="intro-cake">🎂</div><div class="tag">22 DECEMBER • JUNU’S BIRTHDAY</div><h2>Happy Birthday in Advance, Junu!</h2><p>Wishing you a year filled with happiness, success, unforgettable memories and endless reasons to smile. Keep chasing your dreams, keep being your wonderfully over-smart self, and may every new level bring you something amazing. And remember—Booyah in Free Fire, but bigger victories in real life! 🎂✨</p><button class="btn" onclick="startBirthdayCelebration()">OPEN THE BIRTHDAY CELEBRATION 🎉</button><p style="font-size:11px;opacity:.7;margin-top:16px">22 DECEMBER • A day made to celebrate YOU</p></div></div>
 <div id="birthdayCelebration" aria-hidden="true"><div class="celebration-stars"></div><div class="firework fw-one"></div><div class="firework fw-two"></div><div class="firework fw-three"></div><div class="celebration-orbit orbit-one"></div><div class="celebration-orbit orbit-two"></div><div class="celebration-content"><div class="celebration-kicker">22 DECEMBER • JUNU’S SPECIAL DAY ✨</div><div class="celebration-cake">🎂</div><div class="celebration-crown">👑</div><h1>HAPPY BIRTHDAY<br><span>JUNU!</span></h1><p>May your birthday be packed with laughter, great surprises, big wins and memories worth keeping forever. Stay awesome, Junu—today the spotlight is all yours! 🎉</p><div class="celebration-chips"><span>🎈 GOOD VIBES</span><span>🎁 BIG WISHES</span><span>🏆 NEW LEVEL</span></div><button class="btn celebration-enter" onclick="finishBirthdayCelebration()">EXPLORE THE BIRTHDAY WORLD ↓</button></div><div class="celebration-bottom">22 DECEMBER • MADE WITH FRIENDSHIP FOR JUNU</div></div>
@@ -561,6 +583,39 @@ header:after,.hero:before{display:none!important;animation:none!important}
 <section class="wrap"><div class="surprise"><div class="eyebrow">ONE LAST THING</div><h2 class="heading">Birthday <span class="yellow">Surprise.</span></h2><p style="color:#aaa;line-height:1.7">এতক্ষণ roast হলো। এবার ভেতরের মানুষটার জন্য ছোট্ট একটা message—কিন্তু বেশি emotional হয়ে যাস না।</p><button class="btn" onclick="reveal()">CLICK IF YOU DARE 🎁</button><div class="hidden" id="message">Happy Birthday, Junu! 🎂<br>বয়স আরেক বছর বাড়ল—এবার অন্তত একটু responsible হওয়ার চেষ্টা করিস। নিজের মতো থাক, ভালো থাক, সুস্থ থাক, আর আমাদের বিরক্ত করার energy যেন কখনো কমে না যায়।<br><b class="yellow">Respect, bro. Now go eat cake. 🤝</b></div></div></section></div>
  </div>
 
+
+<section class="feature-zone" id="birthday-extras">
+ <div class="feature-panel" id="candleFeature">
+  <div class="eyebrow">BIRTHDAY RITUAL / MAKE A WISH</div><h2 class="feature-title">Blow the <span style="color:#ffd43b">candles.</span></h2>
+  <p class="feature-copy">Junu-এর জন্য একটা wish করো, তারপর button চাপ দিয়ে candle নিভিয়ে দাও। 🎂</p>
+  <div class="candle-stage"><div class="candle-flames" id="candleFlames">🔥 🔥 🔥</div><div class="cake-art">🎂</div></div>
+  <div class="feature-actions"><button class="feature-btn" id="blowCandlesBtn" onclick="blowCandles()">🌬️ BLOW THE CANDLES</button><button class="feature-btn alt" onclick="relightCandles()">RE-LIGHT 🔥</button></div>
+  <p id="candleMessage" class="feature-copy" style="text-align:center;margin-top:14px">Make a wish, Junu! ✨</p>
+ </div>
+ <div class="feature-panel" id="secretLetter">
+  <div class="eyebrow">CLASSIFIED FRIENDSHIP MESSAGE</div><h2 class="feature-title">A secret letter for <span style="color:#ff8bc0">Junu.</span></h2>
+  <p class="feature-copy">Envelope খুললেই পাওয়া যাবে birthday note. 🔐</p>
+  <div class="envelope-wrap"><button class="envelope" onclick="toggleSecretLetter()" aria-expanded="false" id="letterEnvelope"><span class="seal">💌</span><small>OPEN YOUR SECRET LETTER</small></button></div>
+  <div class="letter-paper" id="secretLetterPaper"><b>To: JUNU — Birthday Edition 🎂</b><p>Happy Birthday, bro! Class 6/7 থেকে শুরু হওয়া এই friendship এখনো চলছে—এটাই বড় achievement. College আলাদা, department আলাদা, কিন্তু তোর over-smart explanation আর Free Fire-এর গল্প একই আছে! 😂</p><p>Seriously, ভালো থাকিস, সুস্থ থাকিস, নিজের goals পূরণ করিস। সামনে অনেক ভালো সময় আসুক—আর হ্যাঁ, মাঝে মাঝে common sense-টাও update করিস।</p><b>— Your friend 🤝</b></div>
+ </div>
+ <div class="feature-panel" id="partyMusic">
+  <div class="eyebrow">ORIGINAL MINI PARTY SOUND</div><h2 class="feature-title">Birthday <span style="color:#62e6ff">sound mode.</span></h2>
+  <p class="feature-copy">কোনো গান বা copyrighted track নয়—browser-এ তৈরি ছোট্ট original celebration tune. Play চাপলে চালু হবে।</p>
+  <div class="feature-actions"><button class="feature-btn" id="musicToggle" onclick="togglePartyMusic()">▶ PLAY CELEBRATION TUNE</button></div>
+  <p class="feature-copy" id="musicStatus" style="text-align:center">Sound is off. Tap to play.</p>
+ </div>
+ <div class="feature-panel" id="guestbook">
+  <div class="eyebrow">BIRTHDAY WALL / LEAVE A NOTE</div><h2 class="feature-title">Birthday <span style="color:#55e6b1">Guestbook.</span></h2>
+  <p class="feature-copy">একটা ছোট্ট wish লিখে রেখে যাও। Entries শুধু এই browser/device-এ থাকবে; কোনো server-এ পাঠানো হবে না। নিজের phone number বা private তথ্য লিখবে না।</p>
+  <form class="guestbook-form" onsubmit="addGuestEntry(event)">
+   <input id="guestNickname" maxlength="24" placeholder="Nickname (optional)" aria-label="Nickname">
+   <textarea id="guestMessage" maxlength="180" placeholder="Write a birthday wish for Junu..." required aria-label="Birthday message"></textarea>
+   <button class="feature-btn" type="submit">📝 SIGN THE GUESTBOOK</button>
+  </form>
+  <div id="guestbookList" class="guestbook-list"><p class="guest-empty">No messages yet. Be the first to leave a wish! 🎈</p></div>
+ </div>
+</section>
+
 <div id="worldToast" role="status"></div>
 
 </main><footer>MADE WITH QUESTIONABLE RESPECT BY YOUR FRIEND • THE JUNU INCIDENT © 2026</footer>
@@ -639,9 +694,35 @@ function finishBirthdayCelebration(){const scene=document.getElementById('birthd
 function openWorldModal(id){const el=document.getElementById(id);if(el)el.classList.add('open');}
 function closeWorldModal(id){const el=document.getElementById(id);if(el)el.classList.remove('open');}
 function worldToast(message){const el=document.getElementById('worldToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.worldToastTimer);window.worldToastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
-const worldBadgeNames={visitor:'🌟 Birthday World Visitor',explorer:'🧭 World Explorer',gamer:'🎮 Arcade Challenger',surprise:'🎁 Surprise Unlocked'};
+const worldBadgeNames={visitor:'🌟 Birthday World Visitor',explorer:'🧭 World Explorer',gamer:'🎮 Arcade Challenger',surprise:'🎁 Surprise Unlocked',candles:'🕯️ Wish Maker',letter:'💌 Secret Letter Reader'};
 function unlockWorldBadge(key){const el=document.getElementById('worldBadges');if(!el)return;const label=worldBadgeNames[key]||'✨ Birthday Badge';if([...el.children].some(x=>x.dataset.badge===key)){worldToast('Badge already unlocked! 🏅');return;}if(el.textContent.includes('No badge unlocked yet'))el.innerHTML='';const b=document.createElement('span');b.className='world-badge';b.dataset.badge=key;b.textContent=label;el.appendChild(b);worldToast('New badge unlocked: '+label);}
 function launchBirthdayEffects(){const scene=document.getElementById('birthdayCelebration');if(!scene)return;scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove());const colors=['gold','rose','blue','violet'];for(let i=0;i<54;i++){const p=document.createElement('span');p.className='party-particle foil-'+colors[i%4];p.style.left=Math.random()*100+'%';p.style.setProperty('--dur',(5.2+Math.random()*2.8)+'s');p.style.setProperty('--delay',(Math.random()*1.5)+'s');p.style.setProperty('--drift',(Math.random()*90-45)+'px');p.style.setProperty('--spin',(Math.random()*540-270)+'deg');p.style.width=(3+Math.random()*3)+'px';p.style.height=(5+Math.random()*7)+'px';scene.appendChild(p);}for(let i=0;i<5;i++){const b=document.createElement('i');b.className='real-balloon balloon-'+colors[i%4];b.style.left=(8+i*20+Math.random()*5)+'%';b.style.setProperty('--float',(Math.random()*24-12)+'px');b.style.setProperty('--balloon-delay',(Math.random()*1.4)+'s');b.style.setProperty('--balloon-time',(5+Math.random()*2)+'s');scene.appendChild(b);}for(let i=0;i<3;i++){const f=document.createElement('i');f.className='firework-burst';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';f.style.animationDelay=(Math.random()*1.4)+'s';scene.appendChild(f);}setTimeout(()=>scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove()),8500);}
+
+/* Premium intro loader — never blocks the page */
+function hidePremiumLoader(){const el=document.getElementById('premiumLoader');if(el)el.classList.add('done');}
+window.addEventListener('load',()=>setTimeout(hidePremiumLoader,1050));
+setTimeout(hidePremiumLoader,2200);
+
+/* Candle interaction */
+function blowCandles(){const f=document.getElementById('candleFlames'),m=document.getElementById('candleMessage');if(f)f.classList.add('out');if(m)m.textContent='🎉 Wish made! Happy Birthday, Junu! Cake time!';const b=document.getElementById('blowCandlesBtn');if(b)b.textContent='✨ WISH COMPLETE';confetti();unlockWorldBadge('candles');}
+function relightCandles(){const f=document.getElementById('candleFlames'),m=document.getElementById('candleMessage'),b=document.getElementById('blowCandlesBtn');if(f)f.classList.remove('out');if(m)m.textContent='Make a wish, Junu! ✨';if(b)b.textContent='🌬️ BLOW THE CANDLES';}
+
+/* Secret envelope */
+function toggleSecretLetter(){const p=document.getElementById('secretLetterPaper'),b=document.getElementById('letterEnvelope');if(!p||!b)return;p.classList.toggle('open');b.setAttribute('aria-expanded',p.classList.contains('open')?'true':'false');b.querySelector('small').textContent=p.classList.contains('open')?'LETTER OPENED':'OPEN YOUR SECRET LETTER';if(p.classList.contains('open'))unlockWorldBadge('letter');}
+
+/* Original Web Audio celebration tune; starts only after a user tap */
+let partyAudio=null,partyTimer=null,partyStep=0;
+function togglePartyMusic(){const btn=document.getElementById('musicToggle'),status=document.getElementById('musicStatus');if(partyTimer){clearInterval(partyTimer);partyTimer=null;if(partyAudio){partyAudio.close();partyAudio=null;}if(btn)btn.textContent='▶ PLAY CELEBRATION TUNE';if(status)status.textContent='Sound is off.';return;}
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC){if(status)status.textContent='Audio is not supported in this browser.';return;}
+partyAudio=new AC();if(partyAudio.state==='suspended')partyAudio.resume();partyStep=0;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+const playNote=()=>{if(!partyAudio)return;const osc=partyAudio.createOscillator(),gain=partyAudio.createGain();osc.type='sine';osc.frequency.value=notes[partyStep%notes.length];gain.gain.setValueAtTime(.0001,partyAudio.currentTime);gain.gain.exponentialRampToValueAtTime(.075,partyAudio.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,partyAudio.currentTime+.23);osc.connect(gain);gain.connect(partyAudio.destination);osc.start();osc.stop(partyAudio.currentTime+.24);partyStep++;};playNote();partyTimer=setInterval(playNote,260);if(btn)btn.textContent='Ⅱ STOP CELEBRATION TUNE';if(status)status.textContent='Playing original birthday notes 🎶';}
+
+/* Local-only guestbook; render with textContent to keep entries safe */
+function getGuestEntries(){try{return JSON.parse(localStorage.getItem('junuBirthdayGuestbook')||'[]').slice(-12);}catch(e){return [];}}
+function renderGuestbook(){const list=document.getElementById('guestbookList');if(!list)return;const entries=getGuestEntries();list.replaceChildren();if(!entries.length){const p=document.createElement('p');p.className='guest-empty';p.textContent='No messages yet. Be the first to leave a wish! 🎈';list.appendChild(p);return;}entries.slice().reverse().forEach(item=>{const card=document.createElement('div');card.className='guest-entry';const name=document.createElement('b');name.textContent=(item.name||'Anonymous friend')+' · 🎉';const msg=document.createElement('p');msg.textContent=item.message;card.append(name,msg);list.appendChild(card);});}
+function addGuestEntry(event){event.preventDefault();const nameEl=document.getElementById('guestNickname'),msgEl=document.getElementById('guestMessage');const message=(msgEl.value||'').trim();if(!message)return;const entries=getGuestEntries();entries.push({name:(nameEl.value||'').trim().slice(0,24),message:message.slice(0,180)});try{localStorage.setItem('junuBirthdayGuestbook',JSON.stringify(entries.slice(-12)));renderGuestbook();msgEl.value='';if(nameEl)nameEl.value='';worldToast('Your birthday wish was added! 🎈');}catch(e){worldToast('Guestbook storage is unavailable in this browser.');}}
+document.addEventListener('DOMContentLoaded',renderGuestbook);
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.world-modal.open').forEach(x=>x.classList.remove('open'));});
  
 
