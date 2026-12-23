@@ -111,12 +111,12 @@ footer:before{content:"";display:block;width:90px;height:1px;margin:0 auto 20px;
 .counter-foot b,.counter-foot span{display:block}.counter-foot b{color:#8bc6ff;font-size:clamp(19px,3vw,27px);font-variant-numeric:tabular-nums}.counter-foot span{color:#aaa;font-size:12px;margin-top:5px}
 .next-bday{margin-top:14px;padding:23px;border-radius:17px;text-align:center;background:linear-gradient(120deg,#40204b,#172b4a,#123b3c);border:1px solid #c084fc66}
 .next-bday h3{font-size:26px;margin:10px;color:#fff}.next-bday strong{font-size:clamp(24px,5vw,40px);color:#ffd5f0;font-variant-numeric:tabular-nums}.next-bday p{margin:12px 0 0;color:#c9c3d7}
-.countdown-calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:650px}
-.count-box{padding:17px 8px 14px;border-radius:13px;background:linear-gradient(160deg,#ffffff16,#090d1d66);border:1px solid #ffffff25;box-shadow:inset 0 1px 0 #ffffff18,0 8px 20px #0003}
-.count-box strong{display:block;font-size:clamp(25px,5vw,42px);line-height:1.15;color:#fff;font-weight:950;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #0008}
-.count-box span{display:block;margin-top:8px;font-size:9px;letter-spacing:1.3px;font-weight:900;color:#d8d1ff}
-.count-box:nth-child(1){border-color:#ff8bc066}.count-box:nth-child(2){border-color:#62e6ff66}.count-box:nth-child(3){border-color:#65efbd66}.count-box:nth-child(4){border-color:#ffc16c66}
-@media(max-width:420px){.countdown-calendar{gap:6px}.count-box{padding:14px 4px 12px}.count-box span{font-size:8px;letter-spacing:.8px}}
+.countdown-calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin:22px auto 0;max-width:650px}
+.count-box{padding:10px 4px;background:transparent;border:0;box-shadow:none;text-align:center}
+.count-box strong{display:block;font-size:clamp(29px,6vw,48px);line-height:1.1;color:#fff;font-weight:950;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px #0008}
+.count-box span{display:block;margin-top:8px;font-size:10px;letter-spacing:2px;font-weight:900;color:#d8d1ff}
+.count-box:nth-child(1) strong{color:#ff9acb}.count-box:nth-child(2) strong{color:#a9a0ff}.count-box:nth-child(3) strong{color:#62e6ff}.count-box:nth-child(4) strong{color:#65efbd}.count-box:nth-child(5) strong{color:#ffc16c}.count-box:nth-child(6) strong{color:#8bbaff}
+@media(max-width:420px){.countdown-calendar{gap:16px 6px}.count-box{padding:8px 2px}.count-box span{font-size:8px;letter-spacing:1.2px}}
 main>section.wrap:nth-of-type(2){background:linear-gradient(135deg,#17152d,#101b2c);border-block:1px solid #6f65c433}
 main>section.wrap:nth-of-type(3){background:linear-gradient(135deg,#2c172b,#171522);border-block:1px solid #d65caa33}
 main>section.wrap:nth-of-type(4){background:linear-gradient(135deg,#102d31,#121a27);border-block:1px solid #48d9ff33}
@@ -418,7 +418,7 @@ body *,body *::before,body *::after{animation:none!important;transition:none!imp
    <div class="age-tile"><small>06 • SECOND</small><strong id="ageSecond">00</strong><span>Seconds</span></div>
   </div>
   <div class="counter-foot"><div><b id="ageDays">0 days</b><span>Total days since birth</span></div><div><b id="ageSeconds">0</b><span>Total seconds since birth</span></div></div>
-  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><div class="countdown-calendar"><div class="count-box"><strong id="countDays">000</strong><span>DAYS</span></div><div class="count-box"><strong id="countHours">00</strong><span>HOURS</span></div><div class="count-box"><strong id="countMinutes">00</strong><span>MINUTES</span></div><div class="count-box"><strong id="countSeconds">00</strong><span>SECONDS</span></div></div><p>Counting down to Junu's next birthday · 22 December</p></div>
+  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><div class="countdown-calendar"><div class="count-box"><strong id="countYears">00</strong><span>YEAR</span></div><div class="count-box"><strong id="countMonths">00</strong><span>MONTH</span></div><div class="count-box"><strong id="countDays">00</strong><span>DATE</span></div><div class="count-box"><strong id="countHours">00</strong><span>HOUR</span></div><div class="count-box"><strong id="countMinutes">00</strong><span>MINUTE</span></div><div class="count-box"><strong id="countSeconds">00</strong><span>SECOND</span></div></div><p>Counting down to Junu's next birthday · 22 December</p></div>
   <p id="birthdayStatus" class="yellow" style="margin-top:18px;font-weight:900">LIVE BIRTHDAY SYSTEM ONLINE ⚡</p>
  </div>
 </section>
@@ -590,11 +590,16 @@ function updateJunuBirthday(){
  const elapsed=Math.max(0,now-dob);
  const totalDays=Math.floor(elapsed/86400000),totalSeconds=Math.floor(elapsed/1000);
  const next=new Date(now.getFullYear(),11,22);if(now>=next)next.setFullYear(next.getFullYear()+1);
- const diff=Math.max(0,next-now),d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ const addMonthsClamped=(date,count)=>{const out=new Date(date);const day=out.getDate();out.setDate(1);out.setMonth(out.getMonth()+count);const last=new Date(out.getFullYear(),out.getMonth()+1,0).getDate();out.setDate(Math.min(day,last));return out;};
+ let countdownCursor=new Date(now),countYears=0,countMonths=0;
+ while(addMonthsClamped(countdownCursor,12)<=next){countdownCursor=addMonthsClamped(countdownCursor,12);countYears++;}
+ while(addMonthsClamped(countdownCursor,1)<=next){countdownCursor=addMonthsClamped(countdownCursor,1);countMonths++;}
+ const countdownDiff=Math.max(0,next-countdownCursor);
+ const d=Math.floor(countdownDiff/86400000),h=Math.floor(countdownDiff%86400000/3600000),m=Math.floor(countdownDiff%3600000/60000),s=Math.floor(countdownDiff%60000/1000);
  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
  set('ageYear',years);set('ageMonth',months);set('ageDay',days);set('ageHour',String(hours).padStart(2,'0'));set('ageMinute',String(minutes).padStart(2,'0'));set('ageSecond',String(seconds).padStart(2,'0'));
  set('ageDays',totalDays.toLocaleString('en-US')+' days');set('ageSeconds',totalSeconds.toLocaleString('en-US'));
- set('nextBirthday','22 DEC '+next.getFullYear());set('countDays',String(d).padStart(3,'0'));set('countHours',String(h).padStart(2,'0'));set('countMinutes',String(m).padStart(2,'0'));set('countSeconds',String(s).padStart(2,'0'));
+ set('nextBirthday','22 DEC '+next.getFullYear());set('countYears',String(countYears).padStart(2,'0'));set('countMonths',String(countMonths).padStart(2,'0'));set('countDays',String(d).padStart(2,'0'));set('countHours',String(h).padStart(2,'0'));set('countMinutes',String(m).padStart(2,'0'));set('countSeconds',String(s).padStart(2,'0'));
  set('birthdayStatus',now.getMonth()===11&&now.getDate()===22?'🎉 TODAY IS JUNU DAY! HAPPY BIRTHDAY!':'LIVE BIRTHDAY SYSTEM ONLINE ⚡');
 }
 updateJunuBirthday();setInterval(updateJunuBirthday,1000);
