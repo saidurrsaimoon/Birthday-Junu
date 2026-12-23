@@ -274,11 +274,48 @@ footer{background:#100d25;color:#b9a9d8;border-color:#ffffff1c}
 @media(max-width:700px){.portal{margin:16px 9px;border-radius:23px}.portal-cover{min-height:150px;padding:22px 18px}.wrap{padding:48px 17px}.hero{min-height:82vh}.world-extra-grid{grid-template-columns:1fr}.world-dock{right:8px;bottom:8px}.world-dock button{padding:10px 11px;font-size:11px}#memoryPreview{grid-template-columns:repeat(2,1fr)}.intro-card{padding:28px 19px}}
 @media(prefers-reduced-motion:reduce){.world-balloon,.intro-cake{animation:none!important}}
 
+
+/* Full-screen 3D birthday celebration */
+#birthdayCelebration{position:fixed;inset:0;z-index:300;display:none;place-items:center;overflow:hidden;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 38%,#6844a9 0%,#30205f 38%,#100d2b 78%);isolation:isolate}
+#birthdayCelebration.active{display:grid;animation:sceneIn .8s cubic-bezier(.2,.8,.2,1) both}
+#birthdayCelebration:before,#birthdayCelebration:after{content:"";position:absolute;width:75vmax;height:75vmax;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 90px #bd8cff22,inset 0 0 90px #bd8cff18;animation:worldOrbit 28s linear infinite;z-index:-1}
+#birthdayCelebration:after{width:58vmax;height:58vmax;animation-direction:reverse;animation-duration:19s;border-style:dashed}
+.celebration-content{position:relative;z-index:5;width:min(850px,94vw);padding:25px 18px;animation:heroFloat 4s ease-in-out infinite}
+.celebration-kicker{font-size:clamp(10px,2vw,14px);font-weight:900;letter-spacing:4px;color:#ffe5a8;text-shadow:0 0 20px #ffc9ee}
+.celebration-cake{font-size:clamp(82px,17vw,150px);margin:5px 0 -8px;filter:drop-shadow(0 22px 20px #08051d99);animation:cakeBounce 1.8s ease-in-out infinite}
+.celebration-crown{font-size:42px;position:absolute;top:70px;right:19%;transform:rotate(15deg);animation:crownBob 2s ease-in-out infinite}
+.celebration-content h1{font-size:clamp(42px,10vw,100px);line-height:.92;letter-spacing:-.06em;margin:12px 0 18px;text-shadow:0 12px 28px #08051d88}
+.celebration-content h1 span{background:linear-gradient(90deg,#ffe99a,#ff9fda,#a8eaff,#d7b5ff);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shineText 4s linear infinite}
+.celebration-content p{max-width:620px;margin:0 auto 22px;color:#f0eaff;font-size:clamp(14px,2.5vw,19px);line-height:1.8}
+.celebration-chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto 28px}
+.celebration-chips span{padding:10px 14px;border:1px solid #ffffff42;border-radius:999px;background:#ffffff16;backdrop-filter:blur(12px);font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 25px #08051d44}
+.celebration-enter{padding:16px 24px!important;border-radius:999px!important;background:linear-gradient(110deg,#ff83c4,#9b82ff,#62d9f2)!important;color:#17102f!important;box-shadow:0 12px 35px #e28dff55, inset 0 1px 1px #fff!important;animation:buttonPulse 2s ease-in-out infinite}
+.celebration-bottom{position:absolute;bottom:18px;left:0;right:0;font-size:10px;letter-spacing:3px;color:#d9c8ff99}
+.celebration-orbit{position:absolute;width:22vmin;height:22vmin;border:2px solid #ffffff30;border-radius:50%;filter:drop-shadow(0 0 16px #f7bfff);animation:worldOrbit 8s linear infinite}
+.orbit-one{left:-5vmin;top:18%;border-color:#ffb7df77}.orbit-two{right:-6vmin;bottom:13%;width:30vmin;height:30vmin;animation-direction:reverse;border-color:#9deaff77}
+.celebration-stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd9f5 1px,transparent 1.5px);background-size:47px 47px,83px 83px;background-position:0 0,22px 35px;opacity:.35;animation:starDrift 18s linear infinite}
+.party-particle{position:absolute;top:-45px;z-index:4;pointer-events:none;animation:partyRain var(--dur) var(--delay) linear forwards;filter:drop-shadow(0 4px 8px #0005)}
+.firework{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe7a1;box-shadow:0 0 18px 7px #ffb9e7;animation:fireworkPop 2.6s ease-out infinite}
+.fw-one{left:16%;top:23%}.fw-two{right:15%;top:28%;animation-delay:.7s;background:#a8edff}.fw-three{left:50%;top:12%;animation-delay:1.3s;background:#ffd7f4}
+.firework-burst{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe6a4;box-shadow:0 0 0 0 #ffe6a4;z-index:3;animation:burst 1.5s ease-out both}
+@keyframes sceneIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-9px) rotateX(2deg)}}
+@keyframes crownBob{0%,100%{transform:translateY(0) rotate(15deg)}50%{transform:translateY(-13px) rotate(22deg)}}
+@keyframes shineText{to{background-position:250% center}}
+@keyframes buttonPulse{0%,100%{box-shadow:0 12px 35px #e28dff44,0 0 0 0 #ffb4e455}50%{box-shadow:0 15px 45px #e28dff88,0 0 0 12px #ffb4e400}}
+@keyframes partyRain{to{transform:translate3d(var(--drift),110vh,0) rotate(780deg);opacity:.05}}
+@keyframes fireworkPop{0%,100%{transform:scale(.5);opacity:.3}45%{transform:scale(3);opacity:1}70%{transform:scale(1.2);opacity:.6}}
+@keyframes burst{0%{opacity:1;box-shadow:0 0 0 0 #ff9fda,0 0 0 0 #a8eaff,0 0 0 0 #ffe7a1,0 0 0 0 #d5b6ff}100%{opacity:0;box-shadow:0 -85px 0 3px #ff9fda,70px -45px 0 3px #a8eaff,85px 25px 0 3px #ffe7a1,-70px 55px 0 3px #d5b6ff,-85px -20px 0 3px #fff}}
+@keyframes starDrift{to{background-position:47px 83px,105px 118px}}
+@media(max-width:600px){.celebration-crown{right:9%;top:90px}.celebration-content{padding:18px 12px}.celebration-chips span{font-size:9px;padding:8px 10px}.celebration-bottom{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#birthdayCelebration *,#birthdayCelebration:before,#birthdayCelebration:after{animation-duration:0.01ms!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body><div class="noise"></div>
 <div class="world-floaters" aria-hidden="true"><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i><i class="world-balloon"></i></div>
-<div id="worldIntro"><div class="intro-card"><div class="intro-cake">🎂</div><div class="tag">WELCOME TO A SPECIAL DAY</div><h2>JUNU BIRTHDAY WORLD</h2><p>একটা কেক, একগাদা স্মৃতি, আর বন্ধুত্বপূর্ণ পরিমাণে roast! Junu-র birthday universe-এ স্বাগতম।</p><button class="btn" onclick="enterBirthdayWorld()">ENTER THE WORLD ✨</button><p style="font-size:11px;opacity:.7;margin-top:16px">3D-inspired • Interactive • Made for Junu</p></div></div>
+<div id="worldIntro"><div class="intro-card"><div class="intro-cake">🎂</div><div class="tag">A LITTLE EARLY • A LOT OF WISHES</div><h2>আগাম জন্মদিনের শুভেচ্ছা, JUNU!</h2><p>তোর নতুন বছরটা হোক আনন্দ, সাফল্য, হাসি আর দারুণ সব মুহূর্তে ভরা। আর হ্যাঁ—Free Fire-এর পাশাপাশি real life-এও Booyah মারিস! 😄</p><button class="btn" onclick="startBirthdayCelebration()">START THE CELEBRATION ✨</button><p style="font-size:11px;opacity:.7;margin-top:16px">A 3D birthday experience made for Junu</p></div></div>
+<div id="birthdayCelebration" aria-hidden="true"><div class="celebration-stars"></div><div class="firework fw-one"></div><div class="firework fw-two"></div><div class="firework fw-three"></div><div class="celebration-orbit orbit-one"></div><div class="celebration-orbit orbit-two"></div><div class="celebration-content"><div class="celebration-kicker">✨ THE DAY IS ALL YOURS ✨</div><div class="celebration-cake">🎂</div><div class="celebration-crown">👑</div><h1>HAPPY BIRTHDAY<br><span>JUNU!</span></h1><p>আজকের দিনটা শুধু তোর—হাসি, কেক, সারপ্রাইজ আর একগাদা ভালো মুহূর্তে ভরে উঠুক! 🎉</p><div class="celebration-chips"><span>🎈 GOOD VIBES</span><span>🎁 BIG WISHES</span><span>🏆 NEW LEVEL</span></div><button class="btn celebration-enter" onclick="finishBirthdayCelebration()">EXPLORE THE BIRTHDAY WORLD ↓</button></div><div class="celebration-bottom">MADE FOR JUNU • VERSION 19.0</div></div>
 
 <header><div class="logo">JUNU.EXE</div><div>OFFICIAL BIRTHDAY INVESTIGATION</div></header>
 <nav class="portal-nav" aria-label="Website sections">
@@ -297,15 +334,15 @@ footer{background:#100d25;color:#b9a9d8;border-color:#ffffff1c}
   <h3 style="font-size:clamp(28px,6vw,48px);color:#ffd43b;margin:18px 0">HAPPY 19TH BIRTHDAY, JUNU!</h3>
   <p>জন্মদিনের হিসাব এখন live চলছে। সময়ের সঙ্গে সঙ্গে বয়সের সেকেন্ডও বাড়বে!</p>
   <div class="age-grid" style="margin-top:26px">
-   <div class="age-tile"><small>YEAR • বছর</small><strong id="ageYear">19</strong><span>বছর</span></div>
-   <div class="age-tile"><small>MONTH • মাস</small><strong id="ageMonth">0</strong><span>মাস</span></div>
-   <div class="age-tile"><small>DAY • দিন</small><strong id="ageDay">0</strong><span>দিন</span></div>
-   <div class="age-tile"><small>HOUR • ঘণ্টা</small><strong id="ageHour">00</strong><span>ঘণ্টা</span></div>
-   <div class="age-tile"><small>MINUTE • মিনিট</small><strong id="ageMinute">00</strong><span>মিনিট</span></div>
-   <div class="age-tile"><small>SECOND • সেকেন্ড</small><strong id="ageSecond">00</strong><span>সেকেন্ড</span></div>
+   <div class="age-tile"><small>01 • YEAR</small><strong id="ageYear">19</strong><span>Years</span></div>
+   <div class="age-tile"><small>02 • MONTH</small><strong id="ageMonth">0</strong><span>Months</span></div>
+   <div class="age-tile"><small>03 • DAY</small><strong id="ageDay">0</strong><span>Days</span></div>
+   <div class="age-tile"><small>04 • HOUR</small><strong id="ageHour">00</strong><span>Hours</span></div>
+   <div class="age-tile"><small>05 • MINUTE</small><strong id="ageMinute">00</strong><span>Minutes</span></div>
+   <div class="age-tile"><small>06 • SECOND</small><strong id="ageSecond">00</strong><span>Seconds</span></div>
   </div>
   <div class="counter-foot"><div><b id="ageDays">0 দিন</b><span>জন্ম থেকে মোট দিন</span></div><div><b id="ageSeconds">0</b><span>জন্ম থেকে মোট সেকেন্ড</span></div></div>
-  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><strong id="birthdayCountdown">Loading…</strong><p>দিন • ঘণ্টা • মিনিট • সেকেন্ড বাকি</p></div>
+  <div class="next-bday"><small>NEXT BIRTHDAY COUNTDOWN</small><h3 id="nextBirthday">22 DEC 2027</h3><strong id="birthdayCountdown">Loading…</strong><p>Days • Hours • Minutes • Seconds remaining</p></div>
   <p id="birthdayStatus" class="yellow" style="margin-top:18px;font-weight:900">LIVE BIRTHDAY SYSTEM ONLINE ⚡</p>
  </div>
 </section>
@@ -428,19 +465,8 @@ footer{background:#100d25;color:#b9a9d8;border-color:#ffffff1c}
 <section class="wrap"><div class="surprise"><div class="eyebrow">ONE LAST THING</div><h2 class="heading">Birthday <span class="yellow">Surprise.</span></h2><p style="color:#aaa;line-height:1.7">এতক্ষণ roast হলো। এবার ভেতরের মানুষটার জন্য ছোট্ট একটা message—কিন্তু বেশি emotional হয়ে যাস না।</p><button class="btn" onclick="reveal()">CLICK IF YOU DARE 🎁</button><div class="hidden" id="message">Happy Birthday, Junu! 🎂<br>বয়স আরেক বছর বাড়ল—এবার অন্তত একটু responsible হওয়ার চেষ্টা করিস। নিজের মতো থাক, ভালো থাক, সুস্থ থাক, আর আমাদের বিরক্ত করার energy যেন কখনো কমে না যায়।<br><b class="yellow">Respect, bro. Now go eat cake. 🤝</b></div></div></section></div>
  </div>
 
-<section class="wrap" id="world-extras">
- <div class="eyebrow">BONUS DIMENSION / WORLD UNLOCKS</div>
- <h2 class="heading">Birthday World <span class="yellow">extras.</span></h2>
- <div class="world-extra-grid">
-  <div class="card"><div class="num">🎖️ ACHIEVEMENT SYSTEM</div><h3>Unlock your badges</h3><p>সাইট ঘুরে দেখো, গেম খেলো, surprise খোলো—নিজের birthday explorer badges সংগ্রহ করো।</p><button class="btn" onclick="unlockWorldBadge('explorer')">UNLOCK EXPLORER</button></div>
-  <div class="card"><div class="num">🎈 CELEBRATION MODE</div><h3>Make it rain confetti</h3><p>এক ক্লিকে পুরো স্ক্রিনে birthday celebration শুরু করো।</p><button class="btn" onclick="confetti();worldToast('Celebration mode activated! 🎉')">CELEBRATE 🎉</button></div>
-  <div class="card"><div class="num">📸 MEMORY GALLERY</div><h3>Your own photo wall</h3><p>নিজের ফোন থেকে ছবি বেছে নাও। ছবিগুলো এই browser session-এ preview হবে।</p><button class="btn" onclick="openWorldModal('galleryModal')">ADD PHOTOS 📷</button></div>
- </div>
- <div class="card" style="margin-top:16px"><div class="num">🏅 YOUR BIRTHDAY WORLD COLLECTION</div><h3>Unlocked badges</h3><div id="worldBadges"><span class="world-badge">🔒 No badge unlocked yet</span></div></div>
-</section>
-<div class="world-dock"><button onclick="openWorldModal('galleryModal')">📸 Gallery</button><button onclick="confetti();worldToast('Birthday magic! 🎊')">🎉 Party</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Top</button></div>
-<div class="world-modal" id="galleryModal" onclick="if(event.target===this)closeWorldModal('galleryModal')"><div class="world-modal-box"><button class="btn" style="float:right;padding:8px 12px" onclick="closeWorldModal('galleryModal')">CLOSE ✕</button><h2>📸 Junu Memory Gallery</h2><p>ফোন থেকে ছবি নির্বাচন করো। ছবিগুলো তোমার ব্রাউজারেই preview হবে; ওয়েবসাইটে upload হবে না।</p><input id="memoryFiles" type="file" accept="image/*" multiple onchange="previewWorldPhotos(event)"><div id="memoryPreview"></div></div></div>
 <div id="worldToast" role="status"></div>
+
 </main><footer>MADE WITH QUESTIONABLE RESPECT BY YOUR FRIEND • THE JUNU INCIDENT © 2026</footer>
 <script>
 
@@ -505,8 +531,8 @@ function updateJunuBirthday(){
  const diff=Math.max(0,next-now),d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
  set('ageYear',years);set('ageMonth',months);set('ageDay',days);set('ageHour',String(hours).padStart(2,'0'));set('ageMinute',String(minutes).padStart(2,'0'));set('ageSecond',String(seconds).padStart(2,'0'));
- set('ageDays',totalDays.toLocaleString('en-US')+' দিন');set('ageSeconds',totalSeconds.toLocaleString('en-US'));
- set('nextBirthday','22 DEC '+next.getFullYear());set('birthdayCountdown',d+' দিন • '+h+' ঘণ্টা • '+m+' মিনিট • '+s+' সেকেন্ড');
+ set('ageDays',totalDays.toLocaleString('en-US')+' days');set('ageSeconds',totalSeconds.toLocaleString('en-US'));
+ set('nextBirthday','22 DEC '+next.getFullYear());set('birthdayCountdown',d+' Days • '+h+' Hours • '+m+' Minutes • '+s+' Seconds');
  set('birthdayStatus',now.getMonth()===11&&now.getDate()===22?'🎉 TODAY IS JUNU DAY! HAPPY BIRTHDAY!':'LIVE BIRTHDAY SYSTEM ONLINE ⚡');
 }
 updateJunuBirthday();setInterval(updateJunuBirthday,1000);
@@ -520,13 +546,15 @@ function generateWish(){const el=document.getElementById('wishText');el.textCont
 
 
 /* Birthday World interactions */
-function enterBirthdayWorld(){const el=document.getElementById('worldIntro');if(el)el.classList.add('dismissed');unlockWorldBadge('visitor');worldToast('Welcome to Junu Birthday World! 🎂');}
+function enterBirthdayWorld(){startBirthdayCelebration();}
+function startBirthdayCelebration(){const intro=document.getElementById('worldIntro');if(intro)intro.classList.add('dismissed');const scene=document.getElementById('birthdayCelebration');if(scene){scene.classList.add('active');scene.setAttribute('aria-hidden','false');}launchBirthdayEffects();}
+function finishBirthdayCelebration(){const scene=document.getElementById('birthdayCelebration');if(scene){scene.classList.remove('active');scene.setAttribute('aria-hidden','true');}unlockWorldBadge('visitor');document.querySelector('#birthday-zone').scrollIntoView({behavior:'smooth'});worldToast('Welcome to Junu Birthday World! 🎂');}
 function openWorldModal(id){const el=document.getElementById(id);if(el)el.classList.add('open');}
 function closeWorldModal(id){const el=document.getElementById(id);if(el)el.classList.remove('open');}
 function worldToast(message){const el=document.getElementById('worldToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.worldToastTimer);window.worldToastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 const worldBadgeNames={visitor:'🌟 Birthday World Visitor',explorer:'🧭 World Explorer',gamer:'🎮 Arcade Challenger',surprise:'🎁 Surprise Unlocked'};
 function unlockWorldBadge(key){const el=document.getElementById('worldBadges');if(!el)return;const label=worldBadgeNames[key]||'✨ Birthday Badge';if([...el.children].some(x=>x.dataset.badge===key)){worldToast('Badge already unlocked! 🏅');return;}if(el.textContent.includes('No badge unlocked yet'))el.innerHTML='';const b=document.createElement('span');b.className='world-badge';b.dataset.badge=key;b.textContent=label;el.appendChild(b);worldToast('New badge unlocked: '+label);}
-function previewWorldPhotos(event){const out=document.getElementById('memoryPreview');if(!out)return;out.innerHTML='';[...event.target.files].filter(f=>f.type.startsWith('image/')).slice(0,12).forEach(file=>{const img=document.createElement('img');const reader=new FileReader();reader.onload=()=>img.src=reader.result;reader.readAsDataURL(file);img.alt='Selected birthday memory';out.appendChild(img);});worldToast('Selected photos are ready to preview 📸');}
+function launchBirthdayEffects(){const scene=document.getElementById('birthdayCelebration');if(!scene)return;scene.querySelectorAll('.party-particle').forEach(x=>x.remove());const symbols=['🎉','✨','🎊','💜','💖','⭐','🎈','🎁'];for(let i=0;i<150;i++){const p=document.createElement('span');p.className='party-particle';p.textContent=symbols[i%symbols.length];p.style.left=Math.random()*100+'%';p.style.setProperty('--dur',(3+Math.random()*4)+'s');p.style.setProperty('--delay',(Math.random()*2)+'s');p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.fontSize=(14+Math.random()*22)+'px';scene.appendChild(p);}for(let i=0;i<10;i++){const f=document.createElement('i');f.className='firework-burst';f.style.left=(8+Math.random()*84)+'%';f.style.top=(8+Math.random()*65)+'%';f.style.animationDelay=(Math.random()*2)+'s';scene.appendChild(f);}setTimeout(()=>scene.querySelectorAll('.party-particle,.firework-burst').forEach(x=>x.remove()),8500);}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.world-modal.open').forEach(x=>x.classList.remove('open'));});
 document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.portal .card').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(pointer:fine)').matches){const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-3px)';}});card.addEventListener('pointerleave',()=>card.style.transform='');});}); 
 
