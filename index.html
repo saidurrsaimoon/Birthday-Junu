@@ -186,10 +186,30 @@ function relightCandles(){document.querySelectorAll('.cake-real .flames').forEac
 async function toggleMusic(){const a=document.getElementById("junuAudio"),b=document.getElementById("musicButton"),l=document.getElementById("musicLabel");if(a.paused){try{await a.play();b.textContent="Ⅱ";l.textContent="GTA SOUNDTRACK PLAYING"}catch(e){b.textContent="▶";l.textContent="GTA FILE NOT FOUND"}}else{a.pause();b.textContent="▶";l.textContent="GTA BIRTHDAY SOUNDTRACK"}}const ja=document.getElementById("junuAudio");ja.addEventListener("ended",()=>{document.getElementById("musicButton").textContent="▶";document.getElementById("musicLabel").textContent="GTA BIRTHDAY SOUNDTRACK"});
 function openGift(){document.getElementById('giftBox').classList.add('open');document.getElementById('giftMessage').classList.add('show');confetti(75);balloons(5)}
 let fwRaf=0,fwParticles=[],fwCtx=null;
-function openFinale(){document.getElementById('finale').classList.add('show');startFireworks();finaleBlast()}
+let fwAudio=null,fwNoiseBuffer=null;
+function prepareFireworkAudio(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!fwAudio){fwAudio=new AC();const n=Math.floor(fwAudio.sampleRate*.22);fwNoiseBuffer=fwAudio.createBuffer(1,n,fwAudio.sampleRate);const d=fwNoiseBuffer.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.7)}
+  if(fwAudio.state==='suspended')fwAudio.resume();
+ }catch(e){}
+}
+function fireworkSound(){
+ if(!fwAudio||fwAudio.state!=='running'||!fwNoiseBuffer)return;
+ try{
+  const t=fwAudio.currentTime,src=fwAudio.createBufferSource(),filter=fwAudio.createBiquadFilter(),gain=fwAudio.createGain();
+  src.buffer=fwNoiseBuffer;filter.type='lowpass';filter.frequency.setValueAtTime(2200+Math.random()*1300,t);filter.frequency.exponentialRampToValueAtTime(380,t+.2);
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.19,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  src.connect(filter);filter.connect(gain);gain.connect(fwAudio.destination);src.start(t);src.stop(t+.23);
+  const boom=fwAudio.createOscillator(),bg=fwAudio.createGain();boom.type='sine';boom.frequency.setValueAtTime(105+Math.random()*45,t);boom.frequency.exponentialRampToValueAtTime(42,t+.16);bg.gain.setValueAtTime(.0001,t);bg.gain.exponentialRampToValueAtTime(.12,t+.01);bg.gain.exponentialRampToValueAtTime(.0001,t+.19);boom.connect(bg);bg.connect(fwAudio.destination);boom.start(t);boom.stop(t+.2);
+ }catch(e){}
+}
+
+function openFinale(){prepareFireworkAudio();document.getElementById('finale').classList.add('show');startFireworks();finaleBlast()}
 function closeFinale(){document.getElementById('finale').classList.remove('show');if(fwRaf)cancelAnimationFrame(fwRaf);fwRaf=0;fwParticles=[]}
 function startFireworks(){const cv=document.getElementById('fireworks'),d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';fwCtx=cv.getContext('2d');fwCtx.setTransform(d,0,0,d,0,0);function frame(){if(!document.getElementById('finale').classList.contains('show'))return;fwCtx.fillStyle='rgba(20,12,32,.2)';fwCtx.fillRect(0,0,innerWidth,innerHeight);if(Math.random()<.06)burst(Math.random()*innerWidth,Math.random()*innerHeight*.58);fwParticles=fwParticles.filter(p=>p.life>0);for(const p of fwParticles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;fwCtx.globalAlpha=Math.max(0,p.life/55);fwCtx.fillStyle=p.color;fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fwCtx.fill()}fwCtx.globalAlpha=1;fwRaf=requestAnimationFrame(frame)}frame()}
-function burst(x,y){const cs=['#ff82ad','#ffd77a','#c5a6ff','#a6e6cb','#fff6f3'];for(let i=0;i<42;i++){const a=Math.PI*2*i/42,s=1+Math.random()*3;fwParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:30+Math.random()*25,color:cs[Math.floor(Math.random()*cs.length)],size:1+Math.random()*2})}}
+function burst(x,y){fireworkSound();const cs=['#ff82ad','#ffd77a','#c5a6ff','#a6e6cb','#fff6f3'];for(let i=0;i<42;i++){const a=Math.PI*2*i/42,s=1+Math.random()*3;fwParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:30+Math.random()*25,color:cs[Math.floor(Math.random()*cs.length)],size:1+Math.random()*2})}}
 function finaleBlast(){for(let i=0;i<18;i++){setTimeout(()=>burst(innerWidth*(.06+Math.random()*.88),innerHeight*(.08+Math.random()*.58)),i*125)}confetti(190);balloons(16)}
 setTimeout(()=>{confetti(80);balloons(7)},1200);
 
