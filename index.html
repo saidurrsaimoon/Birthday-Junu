@@ -386,6 +386,26 @@ body *,body *::before,body *::after{animation:none!important;transition:none!imp
 @keyframes balloonSway{from{transform:translate3d(0,0,0) rotate(-5deg)}to{transform:translate3d(var(--float),-28px,0) rotate(6deg)}}
 @media(max-width:700px){.wrap{padding:20px 13px!important;margin:10px auto!important}.portal{margin:10px 8px!important;border-radius:16px}.portal-cover{min-height:105px}.card{padding:13px!important}#birthdayCelebration.active .celebration-content{animation:none!important}#birthdayCelebration.active .real-balloon{opacity:.8}}
 @media(prefers-reduced-motion:reduce){#birthdayCelebration.active *{animation:none!important}}
+
+/* PERFORMANCE PASS: keep the page light; save the big effects for the celebration */
+.header-right{display:flex;align-items:center;gap:14px}
+.header-celebrate{padding:10px 14px;font-size:11px;white-space:nowrap}
+body:before,body:after{display:none!important}
+header:after,.hero:before{display:none!important;animation:none!important}
+.hero .tag,.hero h1,.hero p,.hero .btn,.logo,.eyebrow,.card,.wrap,.friend-photo,
+.surprise,.event:before,.meter i,.meter i:after,.review span,.footer:before{
+ animation:none!important
+}
+.friend-photo{filter:none!important}
+.card:before,.card:after{display:none!important}
+.reveal-on-scroll{transition:opacity .35s ease,transform .35s ease}
+@media(max-width:700px){
+ .header-right{gap:8px;flex-direction:column;align-items:flex-end}
+ .header-right span{font-size:9px}
+ .header-celebrate{padding:8px 10px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.party-particle,.real-balloon,.firework-burst{animation:none!important;display:none!important}}
+
 </style>
 </head>
 <body>
@@ -393,7 +413,7 @@ body *,body *::before,body *::after{animation:none!important;transition:none!imp
 <div id="worldIntro"><div class="intro-card"><div class="intro-cake">🎂</div><div class="tag">22 DECEMBER • JUNU’S BIRTHDAY</div><h2>Happy Birthday in Advance, Junu!</h2><p>Wishing you a year filled with happiness, success, unforgettable memories and endless reasons to smile. Keep chasing your dreams, keep being your wonderfully over-smart self, and may every new level bring you something amazing. And remember—Booyah in Free Fire, but bigger victories in real life! 🎂✨</p><button class="btn" onclick="startBirthdayCelebration()">OPEN THE BIRTHDAY CELEBRATION 🎉</button><p style="font-size:11px;opacity:.7;margin-top:16px">22 DECEMBER • A day made to celebrate YOU</p></div></div>
 <div id="birthdayCelebration" aria-hidden="true"><div class="celebration-stars"></div><div class="firework fw-one"></div><div class="firework fw-two"></div><div class="firework fw-three"></div><div class="celebration-orbit orbit-one"></div><div class="celebration-orbit orbit-two"></div><div class="celebration-content"><div class="celebration-kicker">22 DECEMBER • JUNU’S SPECIAL DAY ✨</div><div class="celebration-cake">🎂</div><div class="celebration-crown">👑</div><h1>HAPPY BIRTHDAY<br><span>JUNU!</span></h1><p>May your birthday be packed with laughter, great surprises, big wins and memories worth keeping forever. Stay awesome, Junu—today the spotlight is all yours! 🎉</p><div class="celebration-chips"><span>🎈 GOOD VIBES</span><span>🎁 BIG WISHES</span><span>🏆 NEW LEVEL</span></div><button class="btn celebration-enter" onclick="finishBirthdayCelebration()">EXPLORE THE BIRTHDAY WORLD ↓</button></div><div class="celebration-bottom">22 DECEMBER • MADE WITH FRIENDSHIP FOR JUNU</div></div>
 
-<header><div class="logo">JUNU.EXE</div><div>OFFICIAL BIRTHDAY INVESTIGATION</div></header>
+<header><div class="logo">JUNU.EXE</div><div class="header-right"><span>OFFICIAL BIRTHDAY INVESTIGATION</span><button class="btn header-celebrate" onclick="startBirthdayCelebration()">🎉 BIRTHDAY SURPRISE</button></div></header>
 <nav class="portal-nav" aria-label="Website sections">
  <a href="#birthday-zone">🎂 Birthday HQ</a><a href="#profile-zone">🪪 Profile</a><a href="#roast-zone">🔥 Roast Lab</a><a href="#friend-zone">🤝 Friendship</a><a href="#game-zone">🎮 Arcade</a><a href="#memory-zone">📚 Archive</a>
 </nav>
@@ -556,7 +576,7 @@ const style=document.createElement('style');style.textContent='@keyframes fall{t
 
 /* safe scroll reveal and ambient effects */
 document.addEventListener('DOMContentLoaded',()=>{
- document.querySelectorAll('.wrap,.card,.surprise,.friend-photo').forEach(el=>el.classList.add('reveal-on-scroll'));
+ document.querySelectorAll('.wrap,.surprise,.friend-photo').forEach(el=>el.classList.add('reveal-on-scroll'));
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.08});
   document.querySelectorAll('.reveal-on-scroll').forEach(el=>io.observe(el));
@@ -621,7 +641,7 @@ function closeWorldModal(id){const el=document.getElementById(id);if(el)el.class
 function worldToast(message){const el=document.getElementById('worldToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.worldToastTimer);window.worldToastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 const worldBadgeNames={visitor:'🌟 Birthday World Visitor',explorer:'🧭 World Explorer',gamer:'🎮 Arcade Challenger',surprise:'🎁 Surprise Unlocked'};
 function unlockWorldBadge(key){const el=document.getElementById('worldBadges');if(!el)return;const label=worldBadgeNames[key]||'✨ Birthday Badge';if([...el.children].some(x=>x.dataset.badge===key)){worldToast('Badge already unlocked! 🏅');return;}if(el.textContent.includes('No badge unlocked yet'))el.innerHTML='';const b=document.createElement('span');b.className='world-badge';b.dataset.badge=key;b.textContent=label;el.appendChild(b);worldToast('New badge unlocked: '+label);}
-function launchBirthdayEffects(){const scene=document.getElementById('birthdayCelebration');if(!scene)return;scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove());const colors=['gold','rose','blue','violet'];for(let i=0;i<22;i++){const p=document.createElement('span');p.className='party-particle foil-'+colors[i%4];p.style.left=Math.random()*100+'%';p.style.setProperty('--dur',(4.8+Math.random()*2.8)+'s');p.style.setProperty('--delay',(Math.random()*1.2)+'s');p.style.setProperty('--drift',(Math.random()*100-50)+'px');p.style.setProperty('--spin',(Math.random()*540-270)+'deg');p.style.width=(5+Math.random()*5)+'px';p.style.height=(10+Math.random()*13)+'px';scene.appendChild(p);}for(let i=0;i<5;i++){const b=document.createElement('i');b.className='real-balloon balloon-'+colors[i%4];b.style.left=(8+i*20+Math.random()*5)+'%';b.style.setProperty('--float',(Math.random()*24-12)+'px');b.style.setProperty('--balloon-delay',(Math.random()*1.4)+'s');b.style.setProperty('--balloon-time',(5+Math.random()*2)+'s');scene.appendChild(b);}for(let i=0;i<3;i++){const f=document.createElement('i');f.className='firework-burst';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';f.style.animationDelay=(Math.random()*1.4)+'s';scene.appendChild(f);}setTimeout(()=>scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove()),8500);}
+function launchBirthdayEffects(){const scene=document.getElementById('birthdayCelebration');if(!scene)return;scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove());const colors=['gold','rose','blue','violet'];for(let i=0;i<54;i++){const p=document.createElement('span');p.className='party-particle foil-'+colors[i%4];p.style.left=Math.random()*100+'%';p.style.setProperty('--dur',(5.2+Math.random()*2.8)+'s');p.style.setProperty('--delay',(Math.random()*1.5)+'s');p.style.setProperty('--drift',(Math.random()*90-45)+'px');p.style.setProperty('--spin',(Math.random()*540-270)+'deg');p.style.width=(3+Math.random()*3)+'px';p.style.height=(5+Math.random()*7)+'px';scene.appendChild(p);}for(let i=0;i<5;i++){const b=document.createElement('i');b.className='real-balloon balloon-'+colors[i%4];b.style.left=(8+i*20+Math.random()*5)+'%';b.style.setProperty('--float',(Math.random()*24-12)+'px');b.style.setProperty('--balloon-delay',(Math.random()*1.4)+'s');b.style.setProperty('--balloon-time',(5+Math.random()*2)+'s');scene.appendChild(b);}for(let i=0;i<3;i++){const f=document.createElement('i');f.className='firework-burst';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';f.style.animationDelay=(Math.random()*1.4)+'s';scene.appendChild(f);}setTimeout(()=>scene.querySelectorAll('.party-particle,.firework-burst,.real-balloon').forEach(x=>x.remove()),8500);}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.world-modal.open').forEach(x=>x.classList.remove('open'));});
  
 
