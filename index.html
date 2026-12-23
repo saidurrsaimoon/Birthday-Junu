@@ -433,6 +433,149 @@ header:after,.hero:before{display:none!important;animation:none!important}
 #floatingMusic span{white-space:nowrap}
 @media(max-width:520px){#floatingMusic{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px 10px}#floatingMusic button{width:32px;height:32px}}
 
+
+/* ===== JUNU WORLD: COMPLETE VISUAL REDESIGN / VERSION 3 ===== */
+:root{
+ --bg:#091321;--panel:#111f32;--white:#f5f8ff;--muted:#aab9cc;
+ --yellow:#75e6d0;--pink:#ff7e9d;--cyan:#61c8ff;--violet:#b49aff;
+ --mint:#70e3bd;--orange:#ffb36b;--blue:#7caeff;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#091321;color:#f5f8ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 8% 5%,#245c7655,transparent 32%),radial-gradient(ellipse at 92% 35%,#5c397255,transparent 35%),radial-gradient(ellipse at 48% 95%,#174c4950,transparent 38%)}
+header{position:sticky;top:0;z-index:500;padding:13px clamp(16px,5vw,70px);background:#081321eF;border-bottom:1px solid #8bd9e52c;backdrop-filter:blur(18px);color:#b9c8d9}
+.logo{font-size:16px;letter-spacing:2px;color:#78ead7;text-shadow:0 0 24px #54d7c766}
+.header-right span{font-size:9px;letter-spacing:1.5px;color:#91a8bd}
+.btn{background:linear-gradient(115deg,#77e8d1,#7dcaff);color:#09202b;border-radius:999px;padding:14px 22px;box-shadow:0 10px 30px #50d9cf24;font-weight:950}
+.btn:hover{box-shadow:0 14px 34px #50d9cf44}
+.header-celebrate{background:linear-gradient(110deg,#ff8ca9,#ffc17a);color:#291329}
+.portal-nav{position:sticky;top:58px;z-index:490;display:flex;gap:9px;overflow-x:auto;padding:12px clamp(12px,5vw,70px);background:#0b1928eF;border-bottom:1px solid #8bd9e51e;backdrop-filter:blur(16px);scrollbar-width:none}
+.portal-nav::-webkit-scrollbar{display:none}
+.portal-nav a{flex:0 0 auto;text-decoration:none;padding:10px 15px;border:1px solid #7edbdc3a;border-radius:999px;background:#14273a;color:#dcecff;font-size:12px;font-weight:850;transition:.22s}
+.portal-nav a:hover{transform:translateY(-2px);background:#1b3a4d;border-color:#79e7d4;color:#8df2dd}
+.hero{min-height:76vh;padding:90px 22px 105px;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,#315d78 0,#172e48 42%,#091321 78%);overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;inset:9% 12%;border:1px solid #8be8df22;border-radius:48% 52% 44% 56%;transform:rotate(-12deg);box-shadow:0 0 90px #5bd8d01a,inset 0 0 80px #5bd8d011;display:block;animation:orbitSlow 32s linear infinite}
+.hero:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:7%;top:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb8c9,#f07b9b 38%,#6d4c8e 72%);opacity:.17;filter:blur(2px);display:block}
+.hero .tag{border:1px solid #7de8d877;color:#9af4e4;background:#102a3a;border-radius:999px;letter-spacing:2px}
+.hero h1{font-size:clamp(52px,11vw,130px);letter-spacing:-.085em;line-height:.88}
+.hero h1 span{background:linear-gradient(100deg,#8ef4df,#71cfff 45%,#ff9cb6 85%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.hero p{color:#d0dfed;max-width:650px}
+.scroll{color:#7fa0b5;letter-spacing:3px}
+.wrap{max-width:1160px;padding:clamp(38px,6vw,78px) clamp(16px,4vw,42px);margin:0 auto}
+.heading{font-size:clamp(32px,5.8vw,58px);letter-spacing:-2.6px;color:#f2f7ff}
+.yellow{color:#79e8d4}
+.eyebrow{color:#7fe6d4;font-size:10px;letter-spacing:2.4px}
+.card{background:linear-gradient(145deg,#172a40,#101d30);border:1px solid #82c9d52b;border-radius:22px;padding:25px;box-shadow:0 15px 40px #02091455}
+.card .num{color:#80e8d6}
+.card h3{color:#f5f7ff}
+.card p{color:#b8c7d8}
+.card:hover{border-color:#79e8d488;box-shadow:0 20px 48px #02091488,0 0 24px #79e8d410}
+.grid{gap:17px}
+.review span{color:#ff9bb5}
+.timeline{border-left-color:#6adbc8}
+.event:before{background:#7ce8d4;box-shadow:0 0 15px #7ce8d488}
+.event b{color:#ffb2c3}
+.meter{background:#24364b}
+.meter i{background:linear-gradient(90deg,#68d9cb,#72bfff,#ff9bb7)}
+.surprise{background:linear-gradient(135deg,#18394b,#252346 58%,#40243e);border:1px solid #86ded35c;border-radius:26px}
+.surprise:before{background:linear-gradient(120deg,#7de8d477,transparent 35%,#ff9bb755 65%,#7de8d477)}
+footer{border-color:#8bd9e52a;color:#8da6bb;background:#081321}
+footer:before{background:linear-gradient(90deg,transparent,#79e8d4,transparent)}
+/* Each portal now feels like a separate mini-site */
+.portal{max-width:1240px;margin:28px auto;border:1px solid #80d8d32c;border-radius:30px;overflow:hidden;background:#0d1b2b;box-shadow:0 28px 75px #02091488;position:relative}
+.portal:before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--portal-a,#78e8d4),var(--portal-b,#78bfff),var(--portal-c,#ff9db7))}
+.portal.birthday{--portal-a:#72e7d0;--portal-b:#7abfff;--portal-c:#ff9db7}
+.portal.profile{--portal-a:#b39aff;--portal-b:#6ec9ff;--portal-c:#86e6d1}
+.portal.roast{--portal-a:#ff9b77;--portal-b:#ff6f9c;--portal-c:#ffd17a}
+.portal.friend{--portal-a:#79e5bb;--portal-b:#6bcfff;--portal-c:#b7a0ff}
+.portal.game{--portal-a:#ffcb70;--portal-b:#ff8eaa;--portal-c:#9f94ff}
+.portal.memory{--portal-a:#8bbaff;--portal-b:#89e3d5;--portal-c:#e2a9ff}
+.portal-cover{display:flex;align-items:center;gap:18px;min-height:155px;padding:clamp(20px,4vw,42px);background:linear-gradient(110deg,#19374a,#182b43 60%,#24213d);border-bottom:1px solid #82d7d32a;position:relative;overflow:hidden}
+.portal-cover:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff12;border-radius:50%;right:8%;top:-65px;box-shadow:0 0 0 24px #ffffff05,0 0 0 48px #ffffff03;pointer-events:none}
+.portal-icon{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:20px;background:#ffffff12;border:1px solid #ffffff25;font-size:30px;box-shadow:0 12px 25px #0003}
+.portal-kicker{font-size:9px;letter-spacing:2px;color:#8de9d9;font-weight:900}
+.portal-cover h2{font-size:clamp(25px,4vw,38px);margin:5px 0;color:#fff;letter-spacing:-1.5px}
+.portal-cover p{margin:0;color:#b9cadd;font-size:13px}
+.portal-count{margin-left:auto;align-self:flex-start;padding:8px 11px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff24;color:#d5e8f5;font-size:9px;letter-spacing:1.3px;white-space:nowrap}
+.portal-content{background:linear-gradient(180deg,#0e1d2d,#0a1726)}
+.portal-content>section.wrap:nth-child(odd){background:linear-gradient(115deg,#12263a88,#111c3088);border-block:1px solid #8bd9e511}
+.portal-content>section.wrap:nth-child(even){background:linear-gradient(115deg,#18243a66,#102b3280)}
+.portal-content .heading{max-width:850px}
+.portal-content .card{min-height:160px}
+.portal-content .card:nth-child(3n+1){border-top:2px solid #72dfcf}
+.portal-content .card:nth-child(3n+2){border-top:2px solid #82bfff}
+.portal-content .card:nth-child(3n){border-top:2px solid #ff9bb7}
+.portal-content .photo{background:linear-gradient(135deg,#18384a,#27203e);border-color:#7edfd288}
+.friend-photo{border:1px solid #8de9d988;box-shadow:0 22px 65px #0008,0 0 0 8px #ffffff08}
+.portal .next-bday{background:linear-gradient(120deg,#21465a,#343052,#512c4a);border-color:#8de9d866}
+.portal .next-bday small{color:#b9f8ec}
+.portal .next-bday h3{color:#fff}
+.portal .next-bday strong{color:#a5f5e4;text-shadow:0 0 22px #71e5d455}
+.age-tile{background:linear-gradient(145deg,#1b4050,#17283f);border-color:#79e8d455}
+.age-tile:nth-child(2){background:linear-gradient(145deg,#492b43,#25233d);border-color:#ff91b955}
+.age-tile:nth-child(3){background:linear-gradient(145deg,#1c3c5a,#18273d);border-color:#79caff55}
+.age-tile:nth-child(4){background:linear-gradient(145deg,#1b463e,#192b39);border-color:#78e6bc55}
+.age-tile:nth-child(5){background:linear-gradient(145deg,#4a3b29,#24283a);border-color:#ffc27b55}
+.age-tile:nth-child(6){background:linear-gradient(145deg,#30325a,#1d2942);border-color:#a99bff55}
+.age-tile small,.next-bday small{color:#c4e7ee}
+.age-tile strong,.age-tile:nth-child(n) strong{color:#e8fffb;text-shadow:0 0 20px #76e8d455}
+.counter-foot>div{background:#152b40;border-color:#7cced044}
+.counter-foot b{color:#9cf0df}
+.count-box strong{color:#f4fbff;text-shadow:0 0 18px #82cfff33}
+.count-box:nth-child(1) strong{color:#ff9fbd}.count-box:nth-child(2) strong{color:#b9aaff}.count-box:nth-child(3) strong{color:#8bdcff}.count-box:nth-child(4) strong{color:#8bf0c9}.count-box:nth-child(5) strong{color:#ffd08b}.count-box:nth-child(6) strong{color:#a9c4ff}
+.feature-zone{max-width:1240px;padding:24px clamp(14px,4vw,38px) 70px}
+.feature-panel{background:linear-gradient(145deg,#162c42,#17213a 60%,#30213b);border:1px solid #8bd9d344;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 20px 55px #02091466;position:relative}
+.feature-panel:nth-child(2){background:linear-gradient(145deg,#3a233c,#1d2841);border-color:#ff9fc066}
+.feature-panel:nth-child(3){background:linear-gradient(145deg,#16394a,#1c2941);border-color:#78dff077}
+.feature-title{color:#f6f8ff}
+.feature-copy{color:#c1d1e1}
+.feature-btn{border-radius:999px;background:linear-gradient(110deg,#80ecd7,#82caff);color:#102333;padding:13px 20px}
+.feature-btn.alt{background:#24374c;color:#e6f6ff;border-color:#79d9d466}
+.candle-stage{background:radial-gradient(circle at 50% 20%,#59415e,#1b2943);border-color:#f4b1a455}
+.envelope{background:linear-gradient(145deg,#61314d,#2b2c50);border-color:#ff9fc088}
+.letter-paper{background:#fff5e9;color:#273247}
+#floatingMusic{background:linear-gradient(120deg,#15374aee,#292449f2);border:1px solid #8cebd788;box-shadow:0 12px 36px #0009,0 0 22px #5dddc322}
+#floatingMusic button{background:linear-gradient(135deg,#8cf0d8,#8acbff);color:#0b2431}
+#readingProgress{background:linear-gradient(90deg,#7be8d2,#78caff,#ff9cb8)!important;box-shadow:0 0 14px #79e8d488!important}
+#worldIntro{background:radial-gradient(ellipse at 50% 38%,#2b5870,#172a4b 48%,#091321 82%)}
+#worldIntro .intro-card{background:linear-gradient(145deg,#172d43ee,#252342ee);border:1px solid #8cebd866;box-shadow:0 35px 90px #0009}
+#worldIntro .intro-card h2{color:#f7fbff}
+#worldIntro .intro-card p{color:#c7d9e9}
+#worldIntro .tag{color:#9df2e2;border-color:#8cebd866}
+#birthdayCelebration{background:radial-gradient(ellipse at 50% 38%,#315f79 0%,#242d54 42%,#091321 82%)}
+#birthdayCelebration .celebration-content h1 span{color:#8af0dc}
+#birthdayCelebration .celebration-kicker{color:#9cf0e0}
+#birthdayCelebration .celebration-chips span{background:#ffffff13;border-color:#ffffff35}
+#premiumLoader{background:radial-gradient(ellipse at 50% 35%,#254f65,#1a2543 50%,#091321 85%)}
+.loader-logo{color:#8cf0dc}
+.loader-track i{background:linear-gradient(90deg,#77e8d4,#7bbcff,#ff9db8)}
+/* refined movement: subtle, intentional, phone-friendly */
+@keyframes orbitSlow{to{transform:rotate(348deg)}}
+.portal,.feature-panel,.card,.portal-cover,.btn,.portal-nav a{transition:background .28s,border-color .28s,box-shadow .28s,transform .28s}
+.portal:hover{border-color:#83e6d755;box-shadow:0 32px 85px #020914aa}
+.portal-cover .portal-icon{transition:transform .35s,box-shadow .35s}
+.portal:hover .portal-icon{transform:translateY(-3px) rotate(-5deg);box-shadow:0 14px 28px #0005}
+.card:hover{transform:translateY(-5px)}
+.feature-panel:hover{border-color:#8be9dd88}
+@media(max-width:700px){
+ header{padding:10px 14px}.header-right span{display:none}.header-celebrate{padding:8px 12px;font-size:9px}
+ .portal-nav{top:52px;padding:9px 10px;gap:7px}.portal-nav a{padding:9px 12px;font-size:11px}
+ .hero{min-height:68vh;padding:72px 18px}.hero:before{inset:12% 2%}
+ .portal{margin:14px 8px;border-radius:22px}.portal-cover{min-height:120px;padding:19px 15px;gap:12px}
+ .portal-icon{width:48px;height:48px;flex-basis:48px;border-radius:15px;font-size:24px}
+ .portal-count{font-size:8px;padding:6px 8px}
+ .portal-cover p{font-size:11px}.portal-content .wrap{padding:30px 14px!important;margin:0!important}
+ .portal-content .card{padding:17px!important}.portal-content .heading{letter-spacing:-1.5px}
+ .feature-zone{padding:15px 10px 48px}.feature-panel{padding:21px 16px;border-radius:21px}
+ .age-grid{gap:8px}.age-tile{min-height:120px;padding:14px 7px;border-radius:15px}
+ .age-tile strong{font-size:clamp(31px,9vw,48px)}
+ .counter-foot{gap:8px}.counter-foot>div{padding:13px 10px}
+ .friend-photo{border-radius:17px}
+}
+@media(max-width:390px){.portal-count{display:none}.portal-cover h2{font-size:23px}.hero h1{font-size:clamp(47px,13vw,70px)}}
+@media(prefers-reduced-motion:reduce){.hero:before{animation:none}.portal:hover,.card:hover,.portal:hover .portal-icon{transform:none}}
+/* ===== END VISUAL REDESIGN ===== */
+
 </style>
 </head>
 <body>
